@@ -1,0 +1,104 @@
+---
+// 프로젝트 대표 이미지
+// - brand가 있으면: 브랜드 배경 + 로고 (+ 일러스트) + 휴대폰 화면
+// - portrait(모바일 캡처): 휴대폰 프레임, secondary가 있으면 두 대를 겹쳐 배치
+// - square(데스크톱 캡처): 브라우저 프레임
+// - 이미지가 없으면: 브랜드 로고 표지, 브랜드도 없으면 이름·기술로 만든 표지
+import { asset } from '../lib/content';
+
+interface Props {
+  project: any;
+  eager?: boolean;
+}
+const { project: p, eager = false } = Astro.props;
+const t = p.thumbnail;
+const b = p.brand;
+const loading = eager ? 'eager' : 'lazy';
+const initials = p.title.replace(/\s*\(.*\)/, '').slice(0, 2);
+const kind = t ? (t.orientation === 'landscape' ? 'square' : t.orientation) : b ? 'logo' : 'generated';
+const style = b ? `--brand-bg:${b.bg};--brand-accent:${b.accent}` : undefined;
+---
+
+<div
+  class:list={['cover', `cover--${kind}`, { 'cover--branded': b, [`cover--${b?.theme}`]: b, 'cover--sans': b?.font === 'sans' }]}
+  style={style}
+  data-tilt
+>
+  {
+    b?.art && (
+      <img class="cover__art" src={asset(b.art.src)} alt="" width={b.art.width} height={b.art.height} loading={loading} decoding="async" />
+    )
+  }
+
+  {
+    b && kind !== 'logo' && (
+      <div class="cover__brand">
+        <img class="cover__logo" src={asset(b.logo.src)} alt={b.logo.alt} width={b.logo.width} height={b.logo.height} loading={loading} />
+        {b.wordmark && (
+          <span class="cover__wordmark" aria-hidden="true">
+            {b.wordmark}
+            {b.wordmarkSub && <small>{b.wordmarkSub}</small>}
+          </span>
+        )}
+      </div>
+    )
+  }
+
+  {
+    kind === 'portrait' && (
+      <div class="cover__stage">
+        {t.secondary && (
+          <div class="phone phone--back">
+            <img src={asset(t.secondary.src)} alt={t.secondary.alt} loading={loading} decoding="async" />
+          </div>
+        )}
+        <div class="phone phone--front">
+          <img src={asset(t.src)} alt={t.alt} width={t.width} height={t.height} loading={loading} decoding="async" />
+        </div>
+      </div>
+    )
+  }
+
+  {
+    kind === 'square' && (
+      <div class="cover__stage">
+        <div class="browser">
+          <div class="browser__bar" aria-hidden="true"><span /><span /><span /></div>
+          <img src={asset(t.src)} alt={t.alt} width={t.width} height={t.height} loading={loading} decoding="async" />
+        </div>
+        {t.note && <span class="cover__note">{t.note}</span>}
+      </div>
+    )
+  }
+
+  {
+    kind === 'logo' && (
+      <div class="cover__stage cover__logo-stage">
+        <div class="cover__lockup">
+          <img class="cover__icon" src={asset(b.logo.src)} alt={b.logo.alt} width={b.logo.width} height={b.logo.height} loading={loading} />
+          <span class="cover__lockup-text" aria-hidden="true">
+            <span class="cover__lockup-name">{b.wordmark ?? p.title}</span>
+            {b.wordmarkSub && <span class="cover__lockup-sub">{b.wordmarkSub}</span>}
+          </span>
+        </div>
+        <span class="cover__tagline" aria-hidden="true">{p.subtitle}</span>
+        <span class="cover__chips" aria-hidden="true">
+          {p.stack.slice(0, 4).map((s: string) => <span>{s}</span>)}
+        </span>
+      </div>
+    )
+  }
+
+  {
+    kind === 'generated' && (
+      <div class="cover__stage cover__generated" role="img" aria-label={`${p.title} 표지`}>
+        <span class="cover__mono" aria-hidden="true">{initials}</span>
+        <span class="cover__name" aria-hidden="true">{p.title}</span>
+        <span class="cover__sub" aria-hidden="true">{p.subtitle}</span>
+        <span class="cover__chips" aria-hidden="true">
+          {p.stack.slice(0, 4).map((s: string) => <span>{s}</span>)}
+        </span>
+      </div>
+    )
+  }
+</div>

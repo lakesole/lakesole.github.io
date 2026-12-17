@@ -1,0 +1,222 @@
+{
+  "id": "pawmento",
+  "label": "PROJECT 02",
+  "title": "PawMento",
+  "subtitle": "반려동물 추억 기록 플랫폼",
+  "summary": "반려동물과의 일상을 기록하고, 떠나보낸 뒤에도 추억을 모아볼 수 있는 웹 서비스",
+  "status": {
+    "label": "진행 중",
+    "note": "부트캠프 수료 후에도 계속 개발하고 있습니다."
+  },
+  "info": [
+    {
+      "key": "기간",
+      "value": "2026.11 – 진행 중"
+    },
+    {
+      "key": "팀 · 역할",
+      "value": "5인 팀 · 회원·인증·약관 도메인 백엔드, PO"
+    },
+    {
+      "key": "기술",
+      "value": "Java · Spring Boot · Spring Security · JWT · JPA · PostgreSQL · 헥사고날 아키텍처"
+    }
+  ],
+  "links": [
+    {
+      "type": "demo",
+      "label": "서비스",
+      "href": "https://pawmento.newlecture.com",
+      "note": "도메인 이전 예정"
+    },
+    {
+      "type": "github",
+      "label": "GitHub",
+      "href": "https://github.com/lakesole/pawmento"
+    }
+  ],
+  "sections": [
+    {
+      "type": "gallery",
+      "title": "화면",
+      "images": [
+        {
+          "src": "assets/images/pawmento/login.webp",
+          "alt": "로그인 화면",
+          "caption": "로그인 — 이메일 로그인과 카카오·구글 소셜 로그인",
+          "width": 469,
+          "height": 1026,
+          "orientation": "portrait"
+        },
+        {
+          "src": "assets/images/pawmento/settings.webp",
+          "alt": "설정 화면",
+          "caption": "설정 — 반려동물 프로필, 가족, 계정·약관 메뉴",
+          "width": 389,
+          "height": 850,
+          "orientation": "portrait"
+        }
+      ]
+    },
+    {
+      "type": "architecture",
+      "title": "헥사고날 구조 (회원 도메인 예시)",
+      "columns": [
+        {
+          "name": "들어오는 쪽",
+          "code": "adapter/in",
+          "items": [
+            {
+              "name": "web",
+              "desc": "API 요청"
+            },
+            {
+              "name": "scheduling",
+              "desc": "정해진 시간 작업"
+            }
+          ]
+        },
+        {
+          "name": "핵심",
+          "code": "application · domain",
+          "items": [
+            {
+              "name": "port/in",
+              "desc": "유스케이스 인터페이스"
+            },
+            {
+              "name": "service",
+              "desc": "업무 규칙 처리"
+            },
+            {
+              "name": "port/out",
+              "desc": "밖에 필요한 기능을 인터페이스로"
+            }
+          ]
+        },
+        {
+          "name": "나가는 쪽",
+          "code": "adapter/out",
+          "items": [
+            {
+              "name": "persistence",
+              "desc": "DB 저장"
+            },
+            {
+              "name": "oauth · mail",
+              "desc": "외부 서비스"
+            }
+          ]
+        }
+      ],
+      "note": "기록 작성 기능으로 구조 샘플(API)을 만들고 규칙 문서를 써서, 팀원들이 같은 구조로 도메인을 만들 수 있게 했습니다. 업무 규칙(service)이 DB나 외부 API를 직접 알지 않기 때문에, 저장 방식이나 외부 서비스가 바뀌어도 핵심 코드는 그대로 둘 수 있습니다."
+    },
+    {
+      "type": "list",
+      "title": "주요 구현",
+      "items": [
+        {
+          "label": "로그인",
+          "text": "JWT 기반 자체 로그인(이메일 인증번호 확인 후 가입), 카카오·구글 소셜 로그인"
+        },
+        {
+          "label": "계정 연동",
+          "text": "한 회원에 여러 로그인 방법을 연결 (같은 이메일 중복 가입은 막음)"
+        },
+        {
+          "label": "가족 계정",
+          "text": "초대 코드로 한 반려동물의 기록 권한을 공유 (소유주·가족 두 역할)"
+        },
+        {
+          "label": "예외 구조",
+          "text": "회원 도메인 예외를 공통 구조로 통합"
+        },
+        {
+          "label": "구조 기준",
+          "text": "헥사고날 구조 기준을 문서화하고 샘플 API로 계층별 책임을 보여 줘 팀 공통 구조로 사용"
+        }
+      ],
+      "figures": [
+        {
+          "src": "assets/images/pawmento/family-invite.webp",
+          "alt": "가족 초대 코드 화면",
+          "caption": "가족 초대 — 시간 제한이 있는 초대 코드",
+          "width": 394,
+          "height": 849,
+          "orientation": "portrait"
+        },
+        {
+          "src": "assets/images/pawmento/family-members.webp",
+          "alt": "함께 기록하는 가족 화면",
+          "caption": "가족 목록 — 보호자·가족 역할 구분",
+          "width": 392,
+          "height": 848,
+          "orientation": "portrait"
+        },
+        {
+          "src": "assets/images/pawmento/terms.webp",
+          "alt": "약관·정책 화면",
+          "caption": "약관·정책 — 약관 도메인",
+          "width": 391,
+          "height": 850,
+          "orientation": "portrait"
+        }
+      ]
+    },
+    {
+      "type": "case",
+      "number": 1,
+      "title": "회원 탈퇴 · 데이터 정리 설계",
+      "problem": "탈퇴를 누르자마자 지우면 실수로 탈퇴한 회원이 기록을 모두 잃고, 계속 남겨 두면 개인정보를 불필요하게 보관하게 됩니다.",
+      "problemLabel": "고민",
+      "solution": "탈퇴 전에 한 번 더 확인하고, 탈퇴 후 30일은 보관하면서 그동안 로그인하면 본인 확인 뒤 복구할 수 있게 했습니다. 30일이 지나면 매일 새벽 스케줄러가 회원 데이터를 완전히 삭제합니다.",
+      "code": {
+        "language": "java",
+        "caption": "HardDeleteScheduler",
+        "content": "// 매일 새벽 4시(서울 시간)에 보관 기간이 끝난 탈퇴 회원 삭제\n@Scheduled(cron = \"0 0 4 * * *\", zone = \"Asia/Seoul\")\nvoid run() {\n    int deleted = hardDelete.deleteExpired();\n    log.info(\"마감이 지난 탈퇴 회원 {}명을 지웠습니다.\", deleted);\n}"
+      },
+      "states": {
+        "caption": "탈퇴 상태별 처리",
+        "headers": [
+          "상태",
+          "로그인 시",
+          "비고"
+        ],
+        "rows": [
+          [
+            "탈퇴 후 30일 이내 (보관 중)",
+            "본인 확인 뒤 복구",
+            ""
+          ],
+          [
+            "30일 경과 (완전 삭제)",
+            "401 응답",
+            "매일 04:00 스케줄러가 삭제"
+          ],
+          [
+            "소셜 연결 끊기 실패",
+            "—",
+            "삭제는 진행하고 연결 끊기만 재시도"
+          ]
+        ]
+      },
+      "learned": "탈퇴를 ‘30일 보관·복구’와 ‘완전 삭제’ 두 단계로 나누면서, 상태마다 로그인 처리(보관 중엔 본인 확인 뒤 복구, 기한이 지나면 401)와 외부 연동 실패(소셜 연결 끊기가 실패해도 삭제는 진행하고 끊기만 재시도)까지 정해야 했습니다. 기능은 상태와 실패 경우를 먼저 정리해야 안정적으로 만들 수 있다는 것을 배웠습니다.",
+      "figures": [
+        {
+          "src": "assets/images/pawmento/account-settings.webp",
+          "alt": "내 계정 설정 화면",
+          "caption": "내 계정 설정 — 소셜 계정 연동과 회원 탈퇴",
+          "width": 390,
+          "height": 850,
+          "orientation": "portrait"
+        }
+      ]
+    }
+  ],
+  "heroArt": {
+    "src": "assets/images/pawmento/watercolor-dogs.webp",
+    "alt": "함께 걷는 강아지 세 마리 수채화 — PawMento 서비스 일러스트",
+    "width": 1438,
+    "height": 602
+  }
+}

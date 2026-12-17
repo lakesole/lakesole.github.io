@@ -1,0 +1,77 @@
+{
+  "career": {
+    "title": "경력",
+    "items": [
+      {
+        "organization": "담액터스 (Dam Actors)",
+        "position": "운영관리 총괄팀장",
+        "period": {
+          "start": "2018.04",
+          "end": "2026.04",
+          "label": "8년"
+        },
+        "groups": [
+          {
+            "heading": "사내 배우 관리 시스템 구축·운영",
+            "subheading": "1인 개발 · 백엔드 전향 계기",
+            "meta": "Python · Django · SQLite · Docker │ 2025.11 개발 착수 · 2026.01 운영 시작 · 사내 20명 안팎 사용 (현재 사용 중)",
+            "projectLink": "actors-db",
+            "bullets": [
+              "PPT 파일로만 관리되던 배우 약 800명의 프로필·자료·영상을 하나의 데이터 구조로 통합",
+              "배우 정보를 찾을 때마다 파일을 하나씩 열어 확인하던 방식을 검색·조회 중심 흐름으로 전환",
+              "현업 요구사항 정리 → 데이터 구조 설계 → 기능 구현 → 사내 NAS에 Docker로 배포(사내망 전용)까지 1인 수행",
+              "운영 시작 후 3개월간 사용자 피드백을 받아 기능을 직접 업데이트",
+              "그룹웨어(다우오피스)에 쌓이던 PPT 자료를 시스템으로 옮겨 그룹웨어 데이터 용량 사용 약 70% 절감"
+            ]
+          },
+          {
+            "heading": "운영 총괄",
+            "bullets": [
+              "배우 스케줄 조율·변경 이력 관리, 정산·문서 요청 처리 절차 정리",
+              "메타 광고 운영: 같은 광고 한도 금액 안에서 데이터 수집량 전임자 대비 75% 증가"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "education": {
+    "title": "교육 · 학력",
+    "items": [
+      {
+        "organization": "멋쟁이사자처럼 백엔드 부트캠프 26기 (Java·Spring)",
+        "period": {
+          "start": "2026.06",
+          "end": "2026.12.10",
+          "label": "수료"
+        },
+        "award": "성실상 수상",
+        "bullets": [
+          "Java·Spring Boot·JPA·PostgreSQL 기반 REST API 설계·구현",
+          "공용 서버 배포 실습: Nginx 리버스 프록시, Certbot으로 HTTPS 적용, systemd 서비스 등록",
+          "팀 프로젝트 3건: ShowMoa, 찍먹(DipSource), PawMento"
+        ]
+      },
+      {
+        "organization": "고등학교 졸업학력 검정고시",
+        "period": {
+          "start": "2011.04",
+          "end": null,
+          "label": "졸업"
+        },
+        "bullets": []
+      },
+      {
+        "organization": "중국 유학",
+        "period": {
+          "start": "2005",
+          "end": "2010"
+        },
+        "bullets": [
+          "중국어 일상 회화 가능",
+          "유학으로 고등학교 과정을 검정고시로 마침"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,85 @@
+---
+import Icon from './Icon.astro';
+import Cover from './Cover.astro';
+import { formatPeriod, projectHref } from '../lib/content';
+
+interface Props {
+  project: any;
+  index: number;
+}
+const { project: p, index } = Astro.props;
+const hasDetail = Boolean(p.detailPage);
+const num = String(index + 1).padStart(2, '0');
+// 상세가 없으면 공개 서비스로 이동
+const service = p.links.find((l: any) => l.type === 'demo');
+const primary = hasDetail
+  ? { href: projectHref(p.id), label: '자세히 보기', external: false }
+  : service
+    ? { href: service.href, label: '서비스 보기', external: true }
+    : null;
+const secondary = p.links.filter((l: any) => !(primary?.external && l.href === primary.href));
+---
+
+<li class="project-row" data-reveal>
+  <a
+    class="project-row__cover"
+    href={primary?.href}
+    target={primary?.external ? '_blank' : undefined}
+    rel={primary?.external ? 'noopener' : undefined}
+    tabindex="-1"
+    aria-hidden="true"
+  >
+    <Cover project={p} />
+  </a>
+
+  <div class="project-row__body">
+    <div class="project-row__head">
+      <span class="project-row__num" aria-hidden="true">{num}</span>
+      <div>
+        <h3 class="project-row__title">
+          {primary && !primary.external ? <a href={primary.href}>{p.title}</a> : p.title}
+          {p.status === 'in-progress' && <span class="badge">진행 중</span>}
+        </h3>
+        <p class="project-row__subtitle">{p.subtitle}</p>
+      </div>
+    </div>
+    <p class="project-row__summary">{p.summary}</p>
+    <dl class="project-row__facts">
+      <div><dt>기간</dt><dd>{formatPeriod(p.period)}</dd></div>
+      <div><dt>담당</dt><dd>{p.team} · {p.role}</dd></div>
+    </dl>
+    <p class="project-row__label">대표 결과</p>
+    <ul class="project-row__results">
+      {p.highlights.map((h: string) => <li>{h}</li>)}
+    </ul>
+    <ul class="tags project-row__tags" aria-label="사용 기술">
+      {p.stack.map((s: string) => <li>{s}</li>)}
+    </ul>
+    <div class="project-row__actions">
+      {
+        primary && (
+          <a
+            class="button button--small"
+            href={primary.href}
+            target={primary.external ? '_blank' : undefined}
+            rel={primary.external ? 'noopener' : undefined}
+          >
+            {primary.label}
+            <span class="visually-hidden"> — {p.title}{primary.external ? ' (새 탭)' : ''}</span>
+            <Icon name={primary.external ? 'external' : 'arrow-right'} size={16} />
+          </a>
+        )
+      }
+      {
+        secondary.map((l: any) => (
+          <span class="project-row__link">
+            <a href={l.href} target="_blank" rel="noopener">
+              {l.label}<span class="visually-hidden"> (새 탭)</span>
+            </a>
+            {l.note && <span class="project-row__note">{l.note}</span>}
+          </span>
+        ))
+      }
+    </div>
+  </div>
+</li>

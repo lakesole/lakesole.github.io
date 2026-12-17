@@ -1,0 +1,161 @@
+---
+// 상세 레이아웃: 상단 요약(+대표 이미지) → 본문 | 오른쪽 aside(프로젝트 정보·기술 스택·링크·목차)
+import Base from '../../layouts/Base.astro';
+import Section from '../../components/Section.astro';
+import Icon from '../../components/Icon.astro';
+import Cover from '../../components/Cover.astro';
+import { profile, projects, projectDetails, projectHref, asset } from '../../lib/content';
+
+export function getStaticPaths() {
+  return projects
+    .filter((p) => p.detailPage && projectDetails[p.id])
+    .map((p) => ({ params: { id: p.id } }));
+}
+
+const { id } = Astro.params;
+const d = projectDetails[id!];
+const card = projects.find((p) => p.id === id)!;
+
+const circled = ['①', '②', '③', '④', '⑤'];
+const toc = d.sections.map((s: any, i: number) => ({
+  id: `section-${i + 1}`,
+  label: s.type === 'case' ? `${circled[s.number - 1] ?? s.number} ${s.title}` : s.title,
+  isCase: s.type === 'case',
+}));
+const facts = d.info.filter((row: any) => !row.key.startsWith('기술'));
+const stackNotes = d.info.filter((row: any) => row.key.startsWith('기술 ('));
+
+const withDetail = projects.filter((p) => p.detailPage && projectDetails[p.id]);
+const idx = withDetail.findIndex((p) => p.id === id);
+const prev = withDetail[idx - 1];
+const next = withDetail[idx + 1];
+---
+
+<Base title={`${d.title} — ${d.subtitle} | ${profile.name}`} description={d.summary} current="projects">
+  <article class="detail">
+    <header class="detail-hero">
+      <div class="container detail-hero__inner">
+        <div class="detail-hero__text">
+          <a class="back-link" href="/#projects"><span aria-hidden="true">←</span> 모든 프로젝트</a>
+          <p class="detail-hero__label" data-reveal>
+            {d.label}
+            {card.status === 'in-progress' && <span class="badge">진행 중</span>}
+          </p>
+          <h1 class="detail-hero__title" data-reveal style="--d:80ms">{d.title}</h1>
+          <p class="detail-hero__subtitle" data-reveal style="--d:160ms">{d.subtitle}</p>
+          <p class="detail-hero__summary" data-reveal style="--d:240ms">{d.summary}</p>
+          {d.status?.note && <p class="detail-hero__status" data-reveal style="--d:300ms">{d.status.note}</p>}
+        </div>
+        <div class="detail-hero__cover" data-reveal style="--d:200ms">
+          <Cover project={card} eager />
+        </div>
+      </div>
+      {
+        d.heroArt && (
+          <div class="container">
+            <figure class="detail-hero__art" data-reveal style="--d:300ms">
+              <img src={asset(d.heroArt.src)} alt={d.heroArt.alt} width={d.heroArt.width} height={d.heroArt.height} loading="eager" />
+            </figure>
+          </div>
+        )
+      }
+    </header>
+
+    <div class="container detail-layout">
+      <div class="detail-body">
+        {d.sections.map((s: any, i: number) => <Section section={s} id={toc[i].id} />)}
+
+        <nav class="pager" aria-label="다른 프로젝트">
+          {
+            prev ? (
+              <a class="pager__link" href={projectHref(prev.id)}>
+                <span class="pager__dir">← 이전 프로젝트</span>
+                <span class="pager__title">{prev.title}</span>
+              </a>
+            ) : (
+              <span />
+            )
+          }
+          {
+            next ? (
+              <a class="pager__link pager__link--next" href={projectHref(next.id)}>
+                <span class="pager__dir">다음 프로젝트 →</span>
+                <span class="pager__title">{next.title}</span>
+              </a>
+            ) : (
+              <a class="pager__link pager__link--next" href="/#projects">
+                <span class="pager__dir">목록으로 →</span>
+                <span class="pager__title">모든 프로젝트</span>
+              </a>
+            )
+          }
+        </nav>
+      </div>
+
+      <aside class="detail-aside" aria-label="프로젝트 정보">
+        <section class="aside-card">
+          {
+            card.brand && (
+              <div class:list={['aside-logo', `aside-logo--${card.brand.theme}`]} style={`--brand-bg:${card.brand.bg}`}>
+                <img src={asset(card.brand.logo.src)} alt={card.brand.logo.alt} width={card.brand.logo.width} height={card.brand.logo.height} />
+                {card.brand.wordmark && <span aria-hidden="true">{card.brand.wordmark}</span>}
+              </div>
+            )
+          }
+          <h2 class="aside-card__title">프로젝트 정보</h2>
+          <dl class="aside-facts">
+            {
+              facts.map((row: any) => (
+                <div>
+                  <dt>{row.key}</dt>
+                  <dd>{row.value}</dd>
+                </div>
+              ))
+            }
+          </dl>
+          <ul class="aside-links">
+            {
+              d.links.map((l: any) => (
+                <li>
+                  <a class="link-chip" href={l.href} target="_blank" rel="noopener">
+                    <Icon name={l.type} size={16} />
+                    {l.label}
+                    <span class="visually-hidden"> (새 탭)</span>
+                  </a>
+                  {l.note && <span class="aside-note">{l.note}</span>}
+                </li>
+              ))
+            }
+          </ul>
+        </section>
+
+        <section class="aside-card">
+          <h2 class="aside-card__title">기술 스택</h2>
+          <ul class="tags">
+            {card.stack.map((s: string) => <li>{s}</li>)}
+          </ul>
+          {
+            stackNotes.map((row: any) => (
+              <p class="aside-note aside-note--block">
+                <strong>{row.key.replace('기술 ', '').replace(/[()]/g, '')}</strong> {row.value}
+              </p>
+            ))
+          }
+        </section>
+
+        <nav class="aside-card toc" aria-label="이 페이지 목차">
+          <h2 class="aside-card__title">목차</h2>
+          <ol class="toc__list">
+            {
+              toc.map((t: any) => (
+                <li class:list={{ 'toc__item--case': t.isCase }}>
+                  <a href={`#${t.id}`}>{t.label}</a>
+                </li>
+              ))
+            }
+          </ol>
+        </nav>
+      </aside>
+    </div>
+  </article>
+</Base>

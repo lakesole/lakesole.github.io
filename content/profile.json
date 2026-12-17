@@ -1,0 +1,55 @@
+{
+  "name": "곽다윗",
+  "nameEn": "Dawit Kwak",
+  "role": "백엔드 개발자",
+  "tagline": "현업에서 겪은 불편을 직접 데이터 구조와 API로 풀어 온 백엔드 개발자입니다.",
+  "intro": [
+    "배우 매니지먼트 8년 동안 흩어진 배우 자료를 사내 시스템으로 통합해 운영했고,",
+    "이후 Java·Spring으로 위치 기반 공연 서비스와 반려동물 기록 서비스를 만들었습니다."
+  ],
+  "photo": {
+    "src": "assets/images/profile.webp",
+    "alt": "곽다윗 프로필 사진",
+    "width": 294,
+    "height": 362
+  },
+  "links": [
+    {
+      "type": "email",
+      "label": "이메일",
+      "text": "lakesole@naver.com",
+      "href": "mailto:lakesole@naver.com"
+    },
+    {
+      "type": "github",
+      "label": "GitHub",
+      "text": "github.com/lakesole",
+      "href": "https://github.com/lakesole"
+    },
+    {
+      "type": "blog",
+      "label": "기술 블로그",
+      "text": "blog.naver.com/lakesole",
+      "href": "https://blog.naver.com/lakesole",
+      "note": "기술 블로그 · 프로젝트 회고"
+    }
+  ],
+  "resume": {
+    "label": "이력서 PDF 다운로드",
+    "href": "assets/files/resume.pdf",
+    "downloadName": "곽다윗_이력서.pdf",
+    "note": "공개용 버전 (전화번호·주소 제외)"
+  },
+  "meta": {
+    "title": "곽다윗 | 백엔드 개발자 포트폴리오",
+    "description": "현업의 불편을 데이터 구조와 API로 풀어 온 백엔드 개발자 곽다윗의 포트폴리오. Java · Spring Boot · JPA · PostgreSQL · PostGIS.",
+    "lang": "ko",
+    "url": "https://lakesole.github.io"
+  },
+  "portfolio": {
+    "label": "포트폴리오 PDF 다운로드",
+    "href": "assets/files/portfolio.pdf",
+    "downloadName": "곽다윗_포트폴리오.pdf",
+    "note": "웹 포트폴리오와 같은 내용 (scripts/build-portfolio-pdf.sh로 생성)"
+  }
+}

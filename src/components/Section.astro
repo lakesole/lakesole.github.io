@@ -1,0 +1,207 @@
+---
+// 상세 JSON의 sections[] 한 개를 type에 맞게 그린다.
+// 사례(case)는 라벨 + 카드 묶음으로: 문제 → 원인 → 해결 → 결과 → 배운 점
+import { Code } from 'astro:components';
+import DataTable from './DataTable.astro';
+import { asset } from '../lib/content';
+
+interface Props {
+  section: any;
+  id: string;
+}
+const { section: s, id } = Astro.props;
+const circled = ['①', '②', '③', '④', '⑤'];
+---
+
+{
+  s.type === 'flow' && (
+    <section class={`block block--${s.type}`} id={id} data-reveal>
+      <h2 class="block__title">{s.title}</h2>
+      <div class="diagram">
+        <ol class="flow">
+          {s.steps.map((st: any) => (
+            <li class="flow__step">
+              <span class="flow__name">{st.name}</span>
+              {st.desc && <span class="flow__desc">{st.desc}</span>}
+            </li>
+          ))}
+        </ol>
+      </div>
+      {s.note && <p class="block__note">{s.note}</p>}
+    </section>
+  )
+}
+
+{
+  s.type === 'architecture' && (
+    <section class={`block block--${s.type}`} id={id} data-reveal>
+      <h2 class="block__title">{s.title}</h2>
+      <div class="diagram">
+        <ol class="arch">
+          {s.columns.map((col: any, i: number) => (
+            <li class:list={['arch__col', { 'arch__col--core': i === 1 }]}>
+              <p class="arch__name">{col.name}</p>
+              <p class="arch__code">{col.code}</p>
+              <ul class="arch__items">
+                {col.items.map((it: any) => (
+                  <li>
+                    <span class="arch__item-name">{it.name}</span>
+                    <span class="arch__item-desc">{it.desc}</span>
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ol>
+      </div>
+      {s.note && <p class="block__note">{s.note}</p>}
+    </section>
+  )
+}
+
+{
+  s.type === 'list' && (
+    <section class={`block block--${s.type}`} id={id} data-reveal>
+      <h2 class="block__title">{s.title}</h2>
+      <ul class="card feature-list">
+        {s.items.map((it: any) => (
+          <li class:list={{ 'feature-list__plain': !it.label }}>
+            {it.label && <strong class="feature-list__label">{it.label}</strong>}
+            <span>{it.text}</span>
+          </li>
+        ))}
+      </ul>
+      {s.figures && (
+        <div class="figure-strip">
+          {s.figures.map((img: any) => (
+            <figure class:list={['figure-strip__item', { 'figure-strip__item--wide': img.orientation === 'landscape' }]}>
+              <a href={asset(img.src)} target="_blank" rel="noopener" class:list={[img.orientation === 'landscape' ? 'figure-strip__browser' : 'figure-strip__phone']}>
+                <img src={asset(img.src)} alt={img.alt} width={img.width} height={img.height} loading="lazy" decoding="async" />
+                <span class="visually-hidden">원본 크기로 보기 (새 탭)</span>
+              </a>
+              <figcaption>{img.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      )}
+    </section>
+  )
+}
+
+{
+  s.type === 'text' && (
+    <section class={`block block--${s.type}`} id={id} data-reveal>
+      <h2 class="block__title">{s.title}</h2>
+      <p class="card block__text">{s.text}</p>
+    </section>
+  )
+}
+
+{
+  s.type === 'timeline' && (
+    <section class={`block block--${s.type}`} id={id} data-reveal>
+      <h2 class="block__title">{s.title}</h2>
+      <div class="diagram">
+        <ol class="flow flow--timeline">
+          {s.steps.map((st: any) => (
+            <li class:list={['flow__step', { 'flow__step--current': st.current }]} aria-current={st.current ? 'step' : undefined}>
+              <span class="flow__name">{st.name}</span>
+              <span class="flow__desc">{st.desc}</span>
+              {st.current && <span class="badge">지금</span>}
+            </li>
+          ))}
+        </ol>
+      </div>
+      {s.text && <p class="block__note">{s.text}</p>}
+    </section>
+  )
+}
+
+{
+  s.type === 'gallery' && (
+    <section class={`block block--${s.type}`} id={id} data-reveal>
+      <h2 class="block__title">{s.title}</h2>
+      {s.note && <p class="notice">{s.note}</p>}
+      <div class:list={['gallery', { 'gallery--portrait': s.images.every((im: any) => im.orientation === 'portrait') }]}>
+        {s.images.map((img: any) => (
+          <figure class:list={['gallery__item', `gallery__item--${img.orientation}`]}>
+            <a href={asset(img.src)} target="_blank" rel="noopener" class="gallery__link">
+              <img src={asset(img.src)} alt={img.alt} width={img.width} height={img.height} loading="lazy" decoding="async" />
+              <span class="visually-hidden">원본 크기로 보기 (새 탭)</span>
+            </a>
+            <figcaption>{img.caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+{
+  s.type === 'case' && (
+    <section class="block block--case case" id={id} data-reveal>
+      <p class="case__eyebrow">문제 해결 {circled[s.number - 1] ?? s.number}</p>
+      <h2 class="case__title">{s.title}</h2>
+
+      <div class="case__part">
+        <p class="chip">{s.problemLabel ?? '문제'}</p>
+        <p class="card">{s.problem}</p>
+      </div>
+
+      {s.cause && (
+        <div class="case__part">
+          <p class="chip">원인</p>
+          <p class="card">{s.cause}</p>
+        </div>
+      )}
+
+      <div class="case__part">
+        <p class="chip chip--strong">해결</p>
+        <div class="card">
+          <p>{s.solution}</p>
+          {s.code && (
+            <figure class="code">
+              <figcaption class="code__caption">{s.code.caption}</figcaption>
+              <Code code={s.code.content} lang={s.code.language} theme="github-light" />
+            </figure>
+          )}
+          {s.states && <DataTable table={s.states} />}
+        </div>
+      </div>
+
+      {s.result && (
+        <div class="case__part">
+          <p class="chip chip--strong">결과</p>
+          <div class="card">
+            <p>{s.result.text}</p>
+            {s.result.table && <DataTable table={s.result.table} emphasis />}
+          </div>
+        </div>
+      )}
+
+      {s.figures && (
+        <div class="case__part">
+          <p class="chip">화면</p>
+        <div class="figure-strip">
+          {s.figures.map((img: any) => (
+            <figure class:list={['figure-strip__item', { 'figure-strip__item--wide': img.orientation === 'landscape' }]}>
+              <a href={asset(img.src)} target="_blank" rel="noopener" class:list={[img.orientation === 'landscape' ? 'figure-strip__browser' : 'figure-strip__phone']}>
+                <img src={asset(img.src)} alt={img.alt} width={img.width} height={img.height} loading="lazy" decoding="async" />
+                <span class="visually-hidden">원본 크기로 보기 (새 탭)</span>
+              </a>
+              <figcaption>{img.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+        </div>
+      )}
+
+      {s.learned && (
+        <div class="case__part">
+          <p class="chip">배운 점</p>
+          <p class="card card--quiet">{s.learned}</p>
+        </div>
+      )}
+    </section>
+  )
+}

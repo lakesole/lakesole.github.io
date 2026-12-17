@@ -1,0 +1,71 @@
+---
+import '../styles/global.css';
+import { profile } from '../lib/content';
+
+interface Props {
+  title?: string;
+  description?: string;
+  current?: 'home' | 'projects';
+}
+
+const { title = profile.meta.title, description = profile.meta.description, current = 'home' } = Astro.props;
+const canonical = new URL(Astro.url.pathname, profile.meta.url).href;
+const github = profile.links.find((l) => l.type === 'github');
+---
+
+<!doctype html>
+<html lang={profile.meta.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="theme-color" content="#F1F4F8" />
+    <script is:inline>
+      // 움직임 줄이기 설정이 아니면 등장 애니메이션 사용 (JS가 없으면 모두 그대로 보임)
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('motion');
+        // 스크립트가 실패해도 내용이 숨겨진 채 남지 않도록
+        setTimeout(() => {
+          if (!document.documentElement.dataset.motionReady) document.documentElement.classList.remove('motion');
+        }, 3000);
+      }
+    </script>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+    <div class="scroll-progress" aria-hidden="true"><span></span></div>
+    <header class="site-header">
+      <nav class="nav-pill" aria-label="주요 메뉴">
+        <a class="nav-pill__name" href="/">{profile.name}</a>
+        <ul class="nav-pill__links">
+          <li><a href="/#about" data-nav="about">소개</a></li>
+          <li><a href="/#projects" data-nav="projects" aria-current={current === 'projects' ? 'page' : undefined}>프로젝트</a></li>
+          <li><a href="/#skills" data-nav="skills">기술</a></li>
+          {github && <li><a href={github.href} target="_blank" rel="noopener">GitHub<span class="visually-hidden"> (새 탭)</span></a></li>}
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container site-footer__inner">
+        <p>© {new Date().getFullYear()} {profile.name}</p>
+        <p>{profile.role} 포트폴리오</p>
+      </div>
+    </footer>
+    <script>
+      import '../scripts/motion.ts';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,281 @@
+---
+import fs from 'node:fs';
+import Base from '../layouts/Base.astro';
+import ProjectRow from '../components/ProjectRow.astro';
+import Icon from '../components/Icon.astro';
+import { profile, about, highlights, skills, skillGroups, experience, projects, asset, formatPeriod, projectHref } from '../lib/content';
+
+// PDF 크기 표시
+const fileSize = (href: string) => {
+  try {
+    const bytes = fs.statSync(`${process.cwd()}/public/${href}`).size;
+    return bytes >= 1024 * 1024 ? `${(bytes / 1024 / 1024).toFixed(1)}MB` : `${Math.round(bytes / 1024)}KB`;
+  } catch {
+    return '';
+  }
+};
+const resumeSize = fileSize(profile.resume.href);
+const portfolio = (profile as any).portfolio;
+const portfolioSize = portfolio ? fileSize(portfolio.href) : '';
+
+const career = experience.career.items[0];
+const bootcamp = experience.education.items[0] as any;
+---
+
+<Base>
+  <!-- 짧은 소개 (My Site Template 첫 화면 구성 참고) -->
+  <section id="intro" class="hero" aria-labelledby="hero-title">
+    <div class="container hero__inner">
+      <div class="hero__text">
+        <p class="hero__role" data-reveal style="--d:0ms">{profile.role}</p>
+        <h1 id="hero-title" class="hero__name" data-reveal style="--d:80ms">{profile.name}</h1>
+        <p class="hero__tagline" data-reveal style="--d:180ms">{profile.tagline}</p>
+        <p class="hero__intro" data-reveal style="--d:280ms">{profile.intro.join(' ')}</p>
+        <a class="button" href="#projects" data-reveal style="--d:380ms">프로젝트 보기 <Icon name="arrow-down" size={16} /></a>
+        <ul class="hero__social" aria-label="공개 프로필" data-reveal style="--d:460ms">
+          {
+            profile.links.map((l) => (
+              <li>
+                <a
+                  class="icon-button"
+                  href={l.href}
+                  target={l.type === 'email' ? undefined : '_blank'}
+                  rel={l.type === 'email' ? undefined : 'noopener'}
+                  aria-label={l.type === 'email' ? `${l.label} 보내기` : `${l.label} (새 탭)`}
+                  title={l.text}
+                >
+                  <Icon name={l.type as any} />
+                </a>
+              </li>
+            ))
+          }
+          <li>
+            <a
+              class="icon-button"
+              href={asset(profile.resume.href)}
+              download={profile.resume.downloadName}
+              aria-label={`${profile.resume.label}${resumeSize ? ` (PDF, ${resumeSize})` : ''}`}
+              title={`이력서 PDF${resumeSize ? ` · ${resumeSize}` : ''}`}
+            >
+              <Icon name="download" />
+            </a>
+          </li>
+        </ul>
+      </div>
+      <div class="hero__photo-wrap" data-reveal style="--d:200ms">
+        <span class="hero__orb hero__orb--a" aria-hidden="true"></span>
+        <span class="hero__orb hero__orb--b" aria-hidden="true"></span>
+        <img
+          class="hero__photo" data-parallax
+          src={asset(profile.photo.src)}
+          alt={profile.photo.alt}
+          width={profile.photo.width}
+          height={profile.photo.height}
+        />
+      </div>
+    </div>
+    <a class="hero__scroll" href="#about" aria-label="자기소개로 이동"><span></span></a>
+  </section>
+
+  <!-- 소개 (자기소개) -->
+  <section id="about" class="section" aria-labelledby="about-title">
+    <div class="container">
+      <div class="section__head">
+        <h2 id="about-title" class="section__title">{about.title}</h2>
+      </div>
+      <div class="about">
+        <div class="about__body" data-reveal>
+          {about.paragraphs.map((para) => <p>{para}</p>)}
+        </div>
+        <aside class="about__quote" data-reveal style="--d:120ms">
+          <p class="about__quote-title">{about.whyBackend.title}</p>
+          <p>{about.whyBackend.text}</p>
+        </aside>
+      </div>
+      <ul class="stats">
+        {
+          highlights.items.map((h, i) => (
+            <li class="stat" data-reveal style={`--d:${i * 90}ms`}>
+              <p class="stat__value" data-count>{h.value}</p>
+              <p class="stat__label">{h.label}</p>
+              <p class="stat__detail">{h.detail}</p>
+              <a class="stat__link" href={projectHref(h.project)}>
+                관련 프로젝트<span class="visually-hidden"> — {h.label}</span> <span aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- 프로젝트 네 개 -->
+  <section id="projects" class="section" aria-labelledby="projects-title">
+    <div class="container">
+      <div class="section__head">
+        <h2 id="projects-title" class="section__title">프로젝트</h2>
+        <p class="section__desc">맡은 범위와 대표 결과를 먼저 정리했습니다. 세 프로젝트는 상세 사례로 이어집니다.</p>
+      </div>
+      <ol class="project-list">
+        {projects.map((p, i) => <ProjectRow project={p} index={i} />)}
+      </ol>
+    </div>
+  </section>
+
+  <!-- 기술 스택 -->
+  <section id="skills" class="section" aria-labelledby="skills-title">
+    <div class="container">
+      <div class="section__head">
+        <h2 id="skills-title" class="section__title">기술 스택</h2>
+        <p class="section__desc">프로젝트와 실무에서 직접 써 본 기술입니다. 아래 이름을 누르면 그 기술을 쓴 프로젝트로 갑니다.</p>
+      </div>
+      <ul class="skill-grid">
+        {
+          skillGroups.map((g: any, i: number) => (
+            <li class="skill-card" data-reveal style={`--d:${(i % 3) * 90}ms`}>
+              <h3 class="skill-card__title">{g.category}</h3>
+              {g.note && <p class="skill-card__desc">{g.note}</p>}
+              <ul class="skill-card__items">
+                {g.items.map((it: any) => (
+                  <li class="skill">
+                    {it.icon ? (
+                      <span class:list={['skill__icon', { 'skill__icon--img': it.icon.img }]} style={`--icon-bg:${it.icon.bg};--icon-fg:${it.icon.fg}`} aria-hidden="true">
+                        {it.icon.img ? <img src={it.icon.img} alt="" width="20" height="26" /> : <svg viewBox="0 0 24 24" width="18" height="18" set:html={it.icon.svg} />}
+                      </span>
+                    ) : (
+                      <span class="skill__icon skill__icon--text" aria-hidden="true">{it.name.slice(0, 2)}</span>
+                    )}
+                    <span class="skill__body">
+                      <span class="skill-card__name">{it.name}</span>
+                      {it.note && <span class="skill-card__note">{it.note}</span>}
+                      {it.used.length > 0 && (
+                        <span class="skill__used">
+                          <span class="visually-hidden">사용한 프로젝트:</span>
+                          {it.used.map((u: any) =>
+                            u.href ? <a class="skill__proj" href={u.href}>{u.title}</a> : <span class="skill__proj">{u.title}</span>
+                          )}
+                        </span>
+                      )}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- 경력 요약 -->
+  <section id="career" class="section" aria-labelledby="career-title">
+    <div class="container">
+      <div class="section__head">
+        <h2 id="career-title" class="section__title">경력 요약</h2>
+      </div>
+      <ol class="timeline">
+        <li class="timeline__item" data-reveal>
+          <p class="timeline__period">{formatPeriod(bootcamp.period)}</p>
+          <div class="timeline__body">
+            <h3 class="timeline__title">{bootcamp.organization}</h3>
+            {bootcamp.award && <p class="badge badge--award">{bootcamp.award}</p>}
+            <ul class="bullets">
+              {bootcamp.bullets.map((b: string) => <li>{b}</li>)}
+            </ul>
+          </div>
+        </li>
+        <li class="timeline__item" data-reveal>
+          <p class="timeline__period">{formatPeriod(career.period)}</p>
+          <div class="timeline__body">
+            <h3 class="timeline__title">{career.organization}</h3>
+            <p class="timeline__sub">{career.position}</p>
+            {
+              career.groups.map((g: any) => (
+                <div class="timeline__group">
+                  <p class="timeline__group-title">
+                    {g.projectLink ? <a href={projectHref(g.projectLink)}>{g.heading}</a> : g.heading}
+                    {g.subheading && <span> · {g.subheading}</span>}
+                  </p>
+                  <ul class="bullets">
+                    {g.bullets.map((b: string) => <li>{b}</li>)}
+                  </ul>
+                </div>
+              ))
+            }
+          </div>
+        </li>
+        {
+          experience.education.items.slice(1).map((e: any) => (
+            <li class="timeline__item" data-reveal>
+              <p class="timeline__period">{formatPeriod(e.period)}</p>
+              <div class="timeline__body">
+                <h3 class="timeline__title">{e.organization}</h3>
+                {e.bullets?.length > 0 && (
+                  <ul class="bullets">
+                    {e.bullets.map((b: string) => <li>{b}</li>)}
+                  </ul>
+                )}
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- 공개 연락 수단 -->
+  <section id="contact" class="section section--contact" aria-labelledby="contact-title">
+    <div class="container">
+      <div class="contact" data-reveal>
+        <h2 id="contact-title" class="section__title">연락하기</h2>
+        <ul class="contact__list">
+          {
+            profile.links.map((l: any) => (
+              <li>
+                <Icon name={l.type} />
+                <span class="contact__label">{l.label}</span>
+                <a href={l.href} target={l.type === 'email' ? undefined : '_blank'} rel={l.type === 'email' ? undefined : 'noopener'}>
+                  {l.text}
+                </a>
+              </li>
+            ))
+          }
+          <li>
+            <Icon name="download" />
+            <span class="contact__label">이력서</span>
+            <span class="contact__action">
+              <a
+                class="button button--small button--outline"
+                href={asset(profile.resume.href)}
+                download={profile.resume.downloadName}
+                aria-label={`이력서 다운로드 (PDF${resumeSize ? `, ${resumeSize}` : ''})`}
+              >
+                다운로드 <Icon name="download" size={16} />
+              </a>
+              {resumeSize && <span class="contact__meta">PDF · {resumeSize}</span>}
+            </span>
+          </li>
+          {
+            portfolio && (
+              <li>
+                <Icon name="download" />
+                <span class="contact__label">포트폴리오</span>
+                <span class="contact__action">
+                  <a
+                    class="button button--small button--outline"
+                    href={asset(portfolio.href)}
+                    download={portfolio.downloadName}
+                    aria-label={`포트폴리오 다운로드 (PDF${portfolioSize ? `, ${portfolioSize}` : ''})`}
+                  >
+                    다운로드 <Icon name="download" size={16} />
+                  </a>
+                  {portfolioSize && <span class="contact__meta">PDF · {portfolioSize}</span>}
+                </span>
+              </li>
+            )
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,460 @@
+/* 포트폴리오 PDF (A4 세로) — 원본 포트폴리오 PDF의 문서형 구성
+   가로 여백은 본문 안쪽 여백(15mm)으로 두어 레이아웃 폭을 794px로 유지한다. */
+@page {
+  size: A4;
+  margin: 13mm 0 14mm;
+  @bottom-left {
+    content: '곽다윗 · 백엔드 개발자 포트폴리오';
+    padding-left: 15mm;
+    color: #94a3b8;
+    font-size: 7.5pt;
+    font-family: -apple-system, 'Apple SD Gothic Neo', sans-serif;
+  }
+  @bottom-right {
+    content: counter(page);
+    padding-right: 15mm;
+    color: #94a3b8;
+    font-size: 7.5pt;
+    font-family: -apple-system, 'Apple SD Gothic Neo', sans-serif;
+  }
+}
+@page :first {
+  margin-top: 0;
+}
+
+html.print-doc {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  background: #fff;
+  font-size: 12px;
+}
+.print-doc body {
+  font-size: 12px;
+  margin: 0;
+  padding: 0 15mm;
+  background: #fff;
+  color: #1e293b;
+  line-height: 1.6;
+}
+.print-doc a {
+  color: #2f5d8a;
+  text-decoration: none;
+}
+.d-page + .d-page {
+  break-before: page;
+}
+
+/* 제목 */
+.d-eyebrow {
+  color: #64748b;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+}
+.d-h1 {
+  margin: 2px 0 4px;
+  font-size: 1.55rem;
+  font-weight: 800;
+  line-height: 1.3;
+  color: #142033;
+}
+.d-h2 {
+  margin: 22px 0 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #d2dbe7;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #142033;
+  break-after: avoid;
+}
+.d-h3 {
+  margin: 0 0 8px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid #d2dbe7;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #142033;
+  break-after: avoid;
+}
+.d-summary {
+  color: #475569;
+}
+
+/* 1쪽 표지 띠 */
+.d-band {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 31mm;
+  gap: 8mm;
+  margin: 0 -15mm;
+  padding: 16mm 15mm 10mm;
+  background: #1e2a3d;
+  color: #e2e8f0;
+}
+.d-band__name {
+  font-size: 2.3rem;
+  font-weight: 800;
+  line-height: 1.15;
+  color: #fff;
+}
+.d-band__role {
+  margin-top: 6px;
+  color: #9fb4cc;
+}
+.d-band__intro {
+  margin-top: 16px;
+  font-size: 1.02rem;
+  line-height: 1.75;
+  color: #f1f5f9;
+}
+.d-band__contact {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 24px;
+  margin-top: 18px;
+  font-size: 0.9rem;
+}
+.d-band__contact div {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+}
+.d-band__contact dt {
+  color: #fff;
+  font-weight: 700;
+}
+.d-band__contact a {
+  color: #9cc3f0;
+}
+.d-band__photo {
+  width: 31mm;
+  aspect-ratio: 294 / 362;
+  object-fit: cover;
+  border: 3px solid #fff;
+}
+.d-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.d-chips li {
+  padding: 1px 9px;
+  border-radius: 999px;
+  background: #e4edf7;
+  color: #254b79;
+  font-size: 0.82rem;
+}
+.d-cards {
+  display: grid;
+  gap: 9px;
+}
+.d-card {
+  padding: 10px 14px;
+  border: 1px solid #d2dbe7;
+  border-left: 4px solid #254b79;
+  break-inside: avoid;
+}
+.d-card__title {
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: #142033;
+}
+.d-card__meta {
+  color: #64748b;
+  font-size: 0.85rem;
+}
+.d-card__points li::before,
+.d-list li::before {
+  content: '- ';
+}
+
+/* 프로젝트 머리 */
+.d-project__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.d-logo {
+  flex: none;
+  display: block;
+  padding: 1.5mm 2.5mm;
+  border-radius: 6px;
+}
+.print-doc .d-logo img {
+  display: block;
+  height: 9mm;
+  width: auto;
+  max-width: 40mm;
+}
+.d-info {
+  width: 100%;
+  margin-top: 10px;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+.d-info th,
+.d-info td {
+  padding: 5px 4px;
+  border-bottom: 1px solid #e2e8f0;
+  text-align: left;
+  vertical-align: top;
+}
+.d-info tr:first-child th,
+.d-info tr:first-child td {
+  border-top: 1px solid #cbd5e1;
+}
+.d-info th {
+  width: 25mm;
+  color: #64748b;
+  font-weight: 400;
+}
+.d-info small {
+  color: #64748b;
+}
+.d-art {
+  display: block;
+  width: auto;
+  height: 36mm;
+  margin: 8px auto 0;
+}
+
+/* 블록 */
+.d-block {
+  margin-top: 14px;
+  break-inside: avoid;
+}
+.d-note,
+.d-cap {
+  display: block;
+  margin-top: 6px;
+  color: #64748b;
+  font-size: 0.85rem;
+}
+.d-text {
+  margin-top: 6px;
+}
+.d-list li {
+  padding-left: 0.2em;
+}
+.d-list strong {
+  color: #142033;
+}
+
+/* 화면 캡처 */
+.d-shots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 6mm;
+}
+.d-shot {
+  margin: 0;
+  break-inside: avoid;
+}
+.d-shot img {
+  display: block;
+  height: 62mm;
+  width: auto;
+  max-width: 180mm;
+  border: 1px solid #d2dbe7;
+  border-radius: 4px;
+}
+.d-shot figcaption {
+  max-width: 50mm;
+  margin: 4px auto 0;
+  color: #64748b;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  text-align: center;
+}
+.d-shot--landscape figcaption,
+.d-shot--square figcaption {
+  max-width: none;
+}
+.d-shots--small {
+  justify-content: flex-start;
+  margin-top: 10px;
+}
+.d-shots--small .d-shot img {
+  height: 40mm;
+}
+.d-shots--small .d-shot--landscape img {
+  height: 56mm;
+}
+.d-shots--small figcaption {
+  max-width: 34mm;
+  text-align: left;
+  margin-left: 0;
+}
+.d-shots--small .d-shot--landscape figcaption {
+  max-width: 96mm;
+}
+
+/* 흐름도 */
+.d-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+}
+.d-flow li {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 5px 8px;
+  border: 1.5px solid #254b79;
+  border-radius: 4px;
+  text-align: center;
+  font-size: 0.8rem;
+  line-height: 1.35;
+}
+.d-flow li + li {
+  margin-left: 18px;
+  position: relative;
+}
+.d-flow li + li::before {
+  content: '→';
+  position: absolute;
+  left: -15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #254b79;
+  font-weight: 700;
+}
+.d-flow li span {
+  color: #64748b;
+  font-size: 0.78rem;
+}
+.d-flow li:last-child {
+  background: #1e2a3d;
+  border-color: #1e2a3d;
+  color: #fff;
+}
+.d-flow li:last-child span {
+  color: #cbd5e1;
+}
+
+/* 구조도 */
+.d-arch {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.d-arch > li {
+  padding: 8px 10px;
+  border: 1px solid #d2dbe7;
+  border-radius: 4px;
+  font-size: 0.82rem;
+}
+.d-arch > li.is-core {
+  border: 1.5px solid #254b79;
+  background: #f3f7fb;
+}
+.d-arch__name {
+  margin-bottom: 4px;
+  font-weight: 800;
+  color: #142033;
+}
+.d-arch code {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  color: #254b79;
+}
+
+/* 문제 해결 */
+.d-case-page {
+  break-before: page;
+  margin-bottom: 4px;
+}
+.d-case {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border: 1px solid #d2dbe7;
+  border-left: 4px solid #254b79;
+  break-inside: avoid;
+}
+.d-case__title {
+  margin-bottom: 8px;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #142033;
+}
+.d-rows {
+  display: grid;
+  gap: 5px;
+}
+.d-rows div {
+  display: grid;
+  grid-template-columns: 17mm minmax(0, 1fr);
+  gap: 8px;
+}
+.d-rows dt {
+  color: #254b79;
+  font-weight: 800;
+}
+.d-code {
+  margin: 8px 0;
+}
+.d-code pre {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 4px;
+  background: #1e2a3d !important;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow: visible;
+}
+.d-table {
+  width: 100%;
+  margin-top: 6px;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+.d-table caption {
+  caption-side: bottom;
+  padding-top: 4px;
+  color: #64748b;
+  font-size: 0.78rem;
+  text-align: left;
+}
+.d-table th,
+.d-table td {
+  padding: 4px 8px;
+  border: 1px solid #e2e8f0;
+  text-align: center;
+}
+.d-table th {
+  background: #f1f4f8;
+  font-weight: 700;
+}
+.d-table tr.is-hl td {
+  background: #e4edf7;
+  color: #254b79;
+  font-weight: 800;
+}
+
+.d-shots--small {
+  gap: 4mm;
+}
+.d-shots--small figcaption {
+  font-size: 0.72rem;
+}
+.d-shots:has(.d-shot:nth-child(5)) .d-shot img {
+  height: 56mm;
+}
+.d-shots:has(.d-shot:nth-child(5)) {
+  gap: 4mm;
+}
+.d-shots:has(.d-shot:nth-child(5)) figcaption {
+  max-width: 30mm;
+  font-size: 0.7rem;
+}
+.d-shots:has(.d-shot:nth-child(3)) .d-shot img {
+  height: 54mm;
+}
+.d-shots:has(.d-shot--landscape):has(.d-shot:nth-child(4)) .d-shot img {
+  height: 50mm;
+}
+.d-shots:has(.d-shot:nth-child(5)) .d-shot img {
+  height: 56mm;
+}

@@ -1,0 +1,62 @@
+{
+  "id": "actors-db",
+  "label": "PROJECT 03",
+  "title": "사내 배우 관리 시스템",
+  "subtitle": "백엔드 전향 계기",
+  "summary": "배우 매니지먼트 회사에서 직접 만들어 지금도 사내에서 쓰이는 업무 도구",
+  "info": [
+    { "key": "기간", "value": "2025.11 개발 착수 · 2026.01 운영 시작 · 현재 사용 중" },
+    { "key": "역할", "value": "1인 기획·개발·배포·운영 (사내 20명 안팎 사용)" },
+    { "key": "기술 (운영 버전)", "value": "Python · Django · SQLite · Docker (사내 NAS, 사내망 전용)" },
+    { "key": "기술 (개선 버전)", "value": "Python · FastAPI · SQLite · React · TypeScript → Java · Spring Boot로 다시 구현 중" }
+  ],
+  "links": [
+    { "type": "github", "label": "GitHub (개선 버전)", "href": "https://github.com/lakesole/actors-data-base" }
+  ],
+  "sections": [
+    {
+      "type": "gallery",
+      "title": "화면",
+      "note": "화면의 배우 정보는 모두 목업 데이터입니다.",
+      "images": [
+        { "src": "assets/images/actors-db/actor-list-ai-search.webp", "alt": "배우 목록과 AI 추천 검색 화면", "caption": "배우 목록 · AI 추천 검색", "width": 1600, "height": 1795, "orientation": "square" },
+        { "src": "assets/images/actors-db/actor-detail-compcard.webp", "alt": "배우 상세와 컴카드 화면", "caption": "배우 상세 · 컴카드", "width": 1600, "height": 1795, "orientation": "square" },
+        { "src": "assets/images/actors-db/tablet-attendance.webp", "alt": "태블릿 출결 화면", "caption": "태블릿 출결 (번호 4자리 입력)", "width": 1600, "height": 1795, "orientation": "square" }
+      ]
+    },
+    {
+      "type": "case",
+      "number": 1,
+      "title": "현업 문제를 직접 시스템으로",
+      "problem": "배우 약 800명의 프로필·자료·영상이 PPT 파일로 흩어져 있어, 배우 정보를 찾을 때마다 파일을 하나씩 열어 확인해야 했습니다.",
+      "solution": "요구사항 정리 → 데이터 구조 설계 → 기능 구현 → 사내 NAS에 Docker로 배포까지 혼자 진행했습니다. 운영 시작 후 3개월간 사용자 의견을 받아 직접 기능을 고쳤습니다.",
+      "result": {
+        "text": "검색·조회 중심으로 일하는 방식이 바뀌었고, 그룹웨어(다우오피스)에 쌓이던 PPT 자료를 옮겨 그룹웨어 데이터 용량 사용을 약 70% 줄였습니다."
+      }
+    },
+    {
+      "type": "list",
+      "title": "주요 기능",
+      "items": [
+        { "text": "배우 프로필·컴카드·활동 기록 조회" },
+        { "text": "수업 관리와 태블릿 출결" },
+        { "text": "배우 검색 (이름·담당 매니저 검색, AI 추천 검색)" }
+      ]
+    },
+    {
+      "type": "timeline",
+      "title": "이후 개선 과정",
+      "steps": [
+        { "name": "Django 버전", "desc": "운영 중 · 기능 위주" },
+        { "name": "FastAPI · React 버전", "desc": "AI 코딩 도구로 옮겨 봄" },
+        { "name": "Java · Spring Boot", "desc": "직접 다시 구현 중", "current": true }
+      ],
+      "text": "처음 버전은 현업에서 바로 쓸 기능에 집중해 구조가 정리되지 않았습니다. AI 코딩 도구로 구조를 옮겨 봤지만 왜 그렇게 나눴는지 스스로 설명할 수 없었고, 운영할 시스템을 이해하지 못한 채로 둘 수는 없다고 판단했습니다. 지금은 부트캠프에서 배운 계층 설계를 적용해 Java·Spring Boot로 직접 다시 만들고 있습니다."
+    },
+    {
+      "type": "text",
+      "title": "이 경험이 백엔드를 택한 이유",
+      "text": "화면에 보이지 않는 곳에서 서비스 로직을 설계하고, 그 로직에 맞춰 프론트에서 기능이 구현되어 보이는 과정이 가장 재미있고 매력적이었습니다. 머릿속으로 그린 구조가 실제로 동작하는 것을 확인할 때마다 큰 행복을 느꼈고, 늦게까지 몰두하는 시간조차 즐거웠습니다. 이 경험이 제가 백엔드 개발자를 선택한 이유입니다."
+    }
+  ]
+}

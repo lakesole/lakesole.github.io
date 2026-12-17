@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+drafts/
+public/assets/print
+AGENTS.md
+CONTENT_SPEC.md
+DESIGN_PLAN.md
+PORTFOLIO_PLAN.md

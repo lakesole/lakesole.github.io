@@ -1,0 +1,32 @@
+---
+// 표 + 아래 캡션(측정 조건 등). 모바일에서는 행을 카드처럼 쌓는다.
+interface Props {
+  table: { caption?: string; headers: string[]; rows: string[][]; highlightRow?: number };
+  emphasis?: boolean;
+}
+const { table, emphasis = false } = Astro.props;
+---
+
+<div class:list={['data-table', { 'data-table--emphasis': emphasis }]}>
+  <table>
+    <thead>
+      <tr>{table.headers.map((h) => <th scope="col">{h}</th>)}</tr>
+    </thead>
+    <tbody>
+      {
+        table.rows.map((row, i) => (
+          <tr class:list={{ 'is-highlight': table.highlightRow === i }}>
+            {row.map((cell, j) =>
+              j === 0 ? (
+                <th scope="row" data-label={table.headers[j]}>{cell}</th>
+              ) : (
+                <td data-label={table.headers[j]}>{cell || '—'}</td>
+              ),
+            )}
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+  {table.caption && <p class="data-table__caption">{table.caption}</p>}
+</div>

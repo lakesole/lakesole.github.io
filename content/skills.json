@@ -1,0 +1,155 @@
+{
+  "title": "기술",
+  "groups": [
+    {
+      "category": "Language",
+      "items": [
+        {
+          "name": "Java",
+          "note": "Spring API 개발",
+          "icon": "img:assets/images/logos/java.webp",
+          "match": [
+            "Java",
+            "Spring Boot"
+          ]
+        },
+        {
+          "name": "Python",
+          "note": "사내 시스템 1인 개발",
+          "icon": "python",
+          "match": [
+            "Python",
+            "Django",
+            "FastAPI"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "Backend",
+      "items": [
+        {
+          "name": "Spring Boot",
+          "icon": "springboot",
+          "match": [
+            "Spring Boot"
+          ]
+        },
+        {
+          "name": "JPA",
+          "match": [
+            "JPA"
+          ]
+        },
+        {
+          "name": "Spring Security (JWT)",
+          "icon": "springsecurity",
+          "match": [
+            "Spring Security",
+            "JWT"
+          ]
+        },
+        {
+          "name": "Django",
+          "icon": "django",
+          "match": [
+            "Django"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "Frontend",
+      "items": [
+        {
+          "name": "HTML",
+          "icon": "html5"
+        },
+        {
+          "name": "CSS",
+          "icon": "css"
+        },
+        {
+          "name": "JavaScript",
+          "icon": "javascript"
+        },
+        {
+          "name": "React",
+          "icon": "react",
+          "match": [
+            "React"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "Database",
+      "items": [
+        {
+          "name": "PostgreSQL",
+          "icon": "postgresql",
+          "match": [
+            "PostgreSQL"
+          ]
+        },
+        {
+          "name": "PostGIS",
+          "note": "공간 쿼리 기반 거리 계산·정렬",
+          "match": [
+            "PostGIS"
+          ]
+        },
+        {
+          "name": "SQLite",
+          "icon": "sqlite",
+          "match": [
+            "SQLite"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "Infra",
+      "items": [
+        {
+          "name": "Docker",
+          "note": "사내 NAS 배포",
+          "icon": "docker",
+          "match": [
+            "Docker",
+            "Docker Compose"
+          ]
+        },
+        {
+          "name": "Nginx · Certbot",
+          "note": "HTTPS 배포 실습",
+          "icon": "nginx"
+        }
+      ]
+    },
+    {
+      "category": "Tools",
+      "items": [
+        {
+          "name": "Swagger",
+          "icon": "swagger",
+          "note": "API 문서화·테스트",
+          "projects": [
+            "showmoa"
+          ]
+        },
+        {
+          "name": "Postman",
+          "icon": "postman",
+          "note": "API 호출 테스트"
+        },
+        {
+          "name": "Git · GitHub",
+          "note": "브랜치·PR·코드 리뷰 기반 협업",
+          "icon": "github"
+        }
+      ]
+    }
+  ],
+  "_note": "icon: simple-icons 슬러그(CC0), img:경로는 이미지 파일. match: projects.json의 stack 이름과 맞춰 사용 프로젝트를 자동 계산. projects: stack에 없는 경우 직접 지정."
+}

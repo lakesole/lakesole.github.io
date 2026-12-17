@@ -1,0 +1,29 @@
+{
+  "title": "숫자로 보는 성과",
+  "items": [
+    {
+      "value": "13~20ms → 3ms대",
+      "label": "지도 조회 응답 시간",
+      "detail": "ShowMoa · 거리 계산·정렬을 Java에서 PostGIS 쿼리로 이전 (같은 조건 약 10회 측정)",
+      "project": "showmoa"
+    },
+    {
+      "value": "약 800명",
+      "label": "PPT로 흩어진 배우 자료 통합",
+      "detail": "사내 배우 관리 시스템 · 프로필·자료·영상을 하나의 데이터 구조로",
+      "project": "actors-db"
+    },
+    {
+      "value": "20명 안팎",
+      "label": "사내 사용자 · 현재 운영 중",
+      "detail": "사내 배우 관리 시스템 · 2026.01 운영 시작",
+      "project": "actors-db"
+    },
+    {
+      "value": "약 70%",
+      "label": "그룹웨어 데이터 용량 절감",
+      "detail": "그룹웨어에 쌓이던 PPT 자료를 시스템으로 이전",
+      "project": "actors-db"
+    }
+  ]
+}

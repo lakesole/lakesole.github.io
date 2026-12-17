@@ -1,0 +1,244 @@
+{
+  "title": "프로젝트",
+  "items": [
+    {
+      "id": "showmoa",
+      "order": 1,
+      "featured": true,
+      "title": "ShowMoa",
+      "subtitle": "위치 기반 공연 정보 플랫폼",
+      "summary": "전국 공연을 지도에서 찾고, 내 위치에서 가까운 공연장부터 보여 주는 서비스",
+      "period": {
+        "start": "2026.08.29",
+        "end": "2026.10.02",
+        "label": "5주"
+      },
+      "status": "completed",
+      "team": "4인 팀",
+      "role": "지도·검색 백엔드 · PO",
+      "stack": [
+        "Spring Boot",
+        "JPA",
+        "PostgreSQL",
+        "PostGIS",
+        "Docker Compose",
+        "KOPIS",
+        "Naver API"
+      ],
+      "highlights": [
+        "거리 계산을 Java에서 PostGIS 쿼리로 옮겨 응답 시간 13~20ms → 3ms대",
+        "지역명 우선 검색으로 「안산시」 검색에 서울 공연장이 섞이던 문제 해결",
+        "KOPIS 공연 약 1,800건과 공연장 좌표 연동, 지도 범위 조회·통합 검색 API 구현"
+      ],
+      "thumbnail": {
+        "src": "assets/images/showmoa/hyehwa-map.webp",
+        "alt": "ShowMoa 혜화역 주변 지도 화면",
+        "orientation": "portrait",
+        "width": 397,
+        "height": 854,
+        "secondary": {
+          "src": "assets/images/showmoa/venue-sheet.webp",
+          "alt": "ShowMoa 세종문화회관 공연 목록 화면"
+        }
+      },
+      "links": [
+        {
+          "type": "demo",
+          "label": "서비스",
+          "href": "https://showmoa.vercel.app"
+        },
+        {
+          "type": "github",
+          "label": "GitHub",
+          "href": "https://github.com/lakesole/showmoa-backend"
+        }
+      ],
+      "detailPage": "content/projects/showmoa.json",
+      "brand": {
+        "theme": "dark",
+        "bg": "#000000",
+        "accent": "#EC5E39",
+        "logo": {
+          "src": "assets/images/logos/showmoa.webp",
+          "alt": "ShowMoa 로고",
+          "width": 688,
+          "height": 280
+        }
+      }
+    },
+    {
+      "id": "pawmento",
+      "order": 2,
+      "featured": true,
+      "title": "PawMento",
+      "subtitle": "반려동물 추억 기록 플랫폼",
+      "summary": "반려동물과의 일상을 기록하고, 떠나보낸 뒤에도 추억을 모아볼 수 있는 웹 서비스",
+      "period": {
+        "start": "2026.11",
+        "end": null,
+        "label": "진행 중"
+      },
+      "status": "in-progress",
+      "team": "5인 팀",
+      "role": "회원·인증 백엔드 · PO",
+      "stack": [
+        "Java",
+        "Spring Boot",
+        "Spring Security",
+        "JWT",
+        "JPA",
+        "PostgreSQL",
+        "헥사고날 아키텍처"
+      ],
+      "highlights": [
+        "헥사고날 구조 기준을 문서화하고 샘플 API로 팀 공통 구조를 제시",
+        "JWT 자체 로그인(이메일 인증)과 카카오·구글 소셜 로그인, 계정 연동 구현",
+        "회원 탈퇴 후 30일 보관·복구, 이후 스케줄러로 완전 삭제하는 흐름 설계·구현"
+      ],
+      "thumbnail": {
+        "src": "assets/images/pawmento/login.webp",
+        "alt": "PawMento 로그인 화면",
+        "orientation": "portrait",
+        "width": 469,
+        "height": 1026,
+        "secondary": {
+          "src": "assets/images/pawmento/family-members.webp",
+          "alt": "PawMento 함께 기록하는 가족 화면"
+        }
+      },
+      "links": [
+        {
+          "type": "demo",
+          "label": "서비스",
+          "href": "https://pawmento.newlecture.com",
+          "note": "도메인 이전 예정"
+        },
+        {
+          "type": "github",
+          "label": "GitHub",
+          "href": "https://github.com/lakesole/pawmento"
+        }
+      ],
+      "detailPage": "content/projects/pawmento.json",
+      "brand": {
+        "theme": "light",
+        "bg": "#FCF6F0",
+        "accent": "#4B5E36",
+        "wordmark": "PawMento",
+        "logo": {
+          "src": "assets/images/logos/pawmento.webp",
+          "alt": "PawMento 로고",
+          "width": 322,
+          "height": 290
+        }
+      }
+    },
+    {
+      "id": "actors-db",
+      "order": 3,
+      "featured": true,
+      "title": "사내 배우 관리 시스템",
+      "subtitle": "백엔드 전향 계기",
+      "summary": "배우 매니지먼트 회사에서 직접 만들어 지금도 사내에서 쓰이는 업무 도구",
+      "period": {
+        "start": "2025.11",
+        "end": null,
+        "label": "운영 중 · 개선 진행 중"
+      },
+      "status": "in-progress",
+      "team": "개인 프로젝트",
+      "role": "1인 기획·개발·배포·운영",
+      "stack": [
+        "Python",
+        "Django",
+        "SQLite",
+        "Docker",
+        "FastAPI",
+        "React",
+        "TypeScript",
+        "Java",
+        "Spring Boot"
+      ],
+      "stackNote": "운영 버전: Django · SQLite · Docker / 개선 버전: FastAPI · React · TypeScript / 현재: Java · Spring Boot로 다시 구현 중",
+      "highlights": [
+        "PPT로 흩어진 배우 약 800명의 자료를 하나의 데이터 구조로 통합",
+        "사내 NAS에 Docker로 배포해 20명 안팎이 사용 중, 그룹웨어 데이터 용량 약 70% 절감",
+        "구조를 직접 이해하고 개선하기 위해 Java·Spring Boot로 다시 구현 중"
+      ],
+      "thumbnail": {
+        "src": "assets/images/actors-db/actor-list-ai-search.webp",
+        "alt": "배우 목록과 AI 추천 검색 화면 (목업 데이터)",
+        "orientation": "square",
+        "width": 1600,
+        "height": 1795,
+        "note": "목업 데이터"
+      },
+      "links": [
+        {
+          "type": "github",
+          "label": "GitHub (개선 버전)",
+          "href": "https://github.com/lakesole/actors-data-base"
+        }
+      ],
+      "detailPage": "content/projects/actors-db.json",
+      "shortTitle": "배우 관리 시스템"
+    },
+    {
+      "id": "dipsource",
+      "order": 4,
+      "featured": false,
+      "title": "찍먹 (DipSource)",
+      "subtitle": "데모 체험 중심 개발자 SNS",
+      "summary": "데모 체험을 중심으로 한 개발자 SNS",
+      "period": {
+        "start": "2026.10.30",
+        "end": "2026.11.11",
+        "label": "2주"
+      },
+      "status": "completed",
+      "team": "5인 팀",
+      "role": "회원·로그인·관리자 백엔드",
+      "stack": [
+        "Spring Boot",
+        "Spring Security",
+        "OAuth2",
+        "JWT",
+        "JPA",
+        "PostgreSQL"
+      ],
+      "highlights": [
+        "회원: GitHub·구글·카카오 소셜 로그인과 온보딩, 내 정보 수정·탈퇴·차단, 계정 연동 구현",
+        "관리자: 회원 제재(기간 만료 시 자동 해제)·신고 처리·대시보드 API와 최고 관리자 권한 관리 구현"
+      ],
+      "thumbnail": {
+        "src": "assets/images/dipsource/feed.webp",
+        "alt": "찍먹 메인 피드 화면",
+        "orientation": "landscape",
+        "width": 1600,
+        "height": 1037
+      },
+      "links": [
+        {
+          "type": "demo",
+          "label": "서비스",
+          "href": "https://dipsource.newlecture.com"
+        }
+      ],
+      "detailPage": "content/projects/dipsource.json",
+      "brand": {
+        "theme": "light",
+        "bg": "#EDC55B",
+        "accent": "#1F1A16",
+        "wordmark": "찍먹",
+        "wordmarkSub": "dipsource",
+        "logo": {
+          "src": "assets/images/logos/dipsource.svg",
+          "alt": "찍먹 로고",
+          "width": 64,
+          "height": 64
+        },
+        "font": "sans"
+      }
+    }
+  ]
+}

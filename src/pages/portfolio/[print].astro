@@ -1,0 +1,344 @@
+---
+// 포트폴리오 PDF용 인쇄 페이지 (A4 세로, 원본 포트폴리오 PDF의 문서형 구성)
+// - 로컬 서버(npm run dev)에서만 만들어지고 공개 빌드에는 포함되지 않는다
+// - scripts/build-portfolio-pdf.sh가 인쇄용 작은 JPG를 만든 뒤 이 페이지를 PDF로 저장한다
+import '../../styles/global.css';
+import '../../styles/print.css';
+import { Code } from 'astro:components';
+import { profile, skillGroups, projects, projectDetails, asset, formatPeriod } from '../../lib/content';
+
+export function getStaticPaths() {
+  return import.meta.env.DEV ? [{ params: { print: 'print' } }] : [];
+}
+
+const site = profile.meta.url;
+const list = projects.filter((p: any) => projectDetails[p.id]);
+const circled = ['①', '②', '③', '④', '⑤'];
+const host = (href: string) => href.replace(/^mailto:/, '').replace(/^https?:\/\//, '').replace(/\/$/, '');
+// 스크린샷·프로필 사진은 인쇄용 작은 JPG를 쓴다 (용량 절감)
+const pimg = (src: string) =>
+  /images\/(showmoa|pawmento|dipsource|actors-db)\/|images\/profile\./.test(src)
+    ? asset('assets/print/' + src.split('/').slice(-2).join('-').replace(/\.\w+$/, '.jpg'))
+    : asset(src);
+const skillNames = skillGroups.flatMap((g: any) => g.items.map((it: any) => it.name));
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+
+<!doctype html>
+<html lang="ko" class="print-doc">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>{profile.name} 포트폴리오</title>
+  </head>
+  <body>
+    <!-- 1쪽: 표지 -->
+    <section class="d-page">
+      <header class="d-band">
+        <div class="d-band__text">
+          <h1 class="d-band__name">{profile.name}</h1>
+          <p class="d-band__role">{profile.role} 포트폴리오</p>
+          <p class="d-band__intro">
+            {profile.tagline}<br />
+            {profile.intro.map((line: string) => <>{line}<br /></>)}
+          </p>
+          <dl class="d-band__contact">
+            {
+              profile.links.map((l: any) => (
+                <div>
+                  <dt>{l.type === 'blog' ? '블로그' : l.label}</dt>
+                  <dd><a href={l.href}>{l.text}</a></dd>
+                </div>
+              ))
+            }
+            <div>
+              <dt>웹 포트폴리오</dt>
+              <dd><a href={site}>{host(site)}</a></dd>
+            </div>
+          </dl>
+        </div>
+        <img class="d-band__photo" src={pimg(profile.photo.src)} alt={profile.photo.alt} />
+      </header>
+
+      <h2 class="d-h2">기술</h2>
+      <ul class="d-chips">{skillNames.map((n: string) => <li>{n}</li>)}</ul>
+
+      <h2 class="d-h2">프로젝트</h2>
+      <ol class="d-cards">
+        {
+          list.map((p: any, i: number) => (
+            <li class="d-card">
+              <p class="d-card__title">
+                {pad(i + 1)}. {p.title} — {p.subtitle}
+              </p>
+              <p class="d-card__meta">
+                {formatPeriod(p.period)} · {p.team} · {p.role}
+              </p>
+              <ul class="d-card__points">{p.highlights.slice(0, 2).map((h: string) => <li>{h}</li>)}</ul>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <!-- 프로젝트 -->
+    {
+      list.map((p: any, n: number) => {
+        const raw = projectDetails[p.id] as any;
+        // 인쇄본: 목록 아래 화면은 맨 위 "화면" 묶음으로 모아 보여 준다 (페이지 수 절약)
+        const moved = raw.sections.filter((s: any) => s.type === 'list').flatMap((s: any) => s.figures ?? []);
+        const d = {
+          ...raw,
+          sections: raw.sections.map((s: any) =>
+            s.type === 'gallery' && moved.length
+              ? { ...s, images: [...s.images, ...moved] }
+              : s.type === 'list' && s.figures
+                ? { ...s, figures: [] }
+                : s,
+          ),
+        };
+        const cases = d.sections.filter((s: any) => s.type === 'case');
+        const splitCases = cases.length >= 2;
+        let caseHeaderDone = false;
+        return (
+          <article class="d-page d-project">
+            <p class="d-eyebrow">PROJECT {pad(n + 1)}</p>
+            <div class="d-project__head">
+              <h2 class="d-h1">
+                {d.title} — {d.subtitle}
+              </h2>
+              {p.brand?.logo && (
+                <span class:list={['d-logo', `d-logo--${p.brand.theme}`]} style={`background:${p.brand.bg}`}>
+                  <img src={asset(p.brand.logo.src)} alt={p.brand.logo.alt} />
+                </span>
+              )}
+            </div>
+            <p class="d-summary">{d.summary}</p>
+
+            <table class="d-info">
+              <tbody>
+                {d.info.map((row: any) => (
+                  <tr>
+                    <th>{row.key}</th>
+                    <td>{row.value}</td>
+                  </tr>
+                ))}
+                <tr>
+                  <th>링크</th>
+                  <td>
+                    {d.links.map((l: any, i: number) => (
+                      <>
+                        {i > 0 && ' · '}
+                        <a href={l.href}>{host(l.href)}</a>
+                        {l.note && <small> ({l.note})</small>}
+                      </>
+                    ))}
+                    {d.links.length > 0 && ' · '}
+                    <a href={`${site}/projects/${p.id}/`}>웹 상세 페이지</a>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+
+            {d.heroArt && <img class="d-art" src={pimg(d.heroArt.src)} alt={d.heroArt.alt} />}
+
+            {d.sections.map((s: any) => {
+              const caseHeader = s.type === 'case' && splitCases && !caseHeaderDone;
+              if (s.type === 'case') caseHeaderDone = true;
+              return (
+                <>
+                  {caseHeader && (
+                    <header class="d-case-page">
+                      <p class="d-eyebrow">PROJECT {pad(n + 1)} · 문제 해결</p>
+                      <h2 class="d-h1">{p.title}에서 해결한 문제</h2>
+                    </header>
+                  )}
+
+                  {s.type === 'gallery' && (
+                    <section class="d-block">
+                      <div class="d-shots">
+                        {s.images.map((img: any) => (
+                          <figure class:list={['d-shot', `d-shot--${img.orientation}`]}>
+                            <img src={pimg(img.src)} alt={img.alt} />
+                            <figcaption>{img.caption}</figcaption>
+                          </figure>
+                        ))}
+                      </div>
+                      {s.note && <p class="d-note">{s.note}</p>}
+                    </section>
+                  )}
+
+                  {s.type === 'flow' && (
+                    <section class="d-block">
+                      <h3 class="d-h3">{s.title}</h3>
+                      <ol class="d-flow">
+                        {s.steps.map((st: any) => (
+                          <li>
+                            <strong>{st.name}</strong>
+                            {st.desc && <span>{st.desc}</span>}
+                          </li>
+                        ))}
+                      </ol>
+                      {s.note && <p class="d-note">{s.note}</p>}
+                    </section>
+                  )}
+
+                  {s.type === 'timeline' && (
+                    <section class="d-block">
+                      <h3 class="d-h3">{s.title}</h3>
+                      <ol class="d-flow d-flow--timeline">
+                        {s.steps.map((st: any) => (
+                          <li>
+                            <strong>{st.name}</strong>
+                            {st.desc && <span>{st.desc}</span>}
+                          </li>
+                        ))}
+                      </ol>
+                      {s.text && <p class="d-text">{s.text}</p>}
+                    </section>
+                  )}
+
+                  {s.type === 'architecture' && (
+                    <section class="d-block">
+                      <h3 class="d-h3">{s.title}</h3>
+                      <ol class="d-arch">
+                        {s.columns.map((col: any, i: number) => (
+                          <li class:list={{ 'is-core': i === 1 }}>
+                            <p class="d-arch__name">
+                              {col.name} <code>{col.code}</code>
+                            </p>
+                            <ul>
+                              {col.items.map((it: any) => (
+                                <li>
+                                  <code>{it.name}</code> {it.desc}
+                                </li>
+                              ))}
+                            </ul>
+                          </li>
+                        ))}
+                      </ol>
+                      {s.note && <p class="d-note">{s.note}</p>}
+                    </section>
+                  )}
+
+                  {s.type === 'list' && (
+                    <section class="d-block">
+                      <h3 class="d-h3">{s.title}</h3>
+                      <ul class="d-list">
+                        {s.items.map((it: any) => (
+                          <li>
+                            {it.label && <strong>{it.label}: </strong>}
+                            {it.text}
+                          </li>
+                        ))}
+                      </ul>
+                      {s.figures?.length > 0 && (
+                        <div class="d-shots d-shots--small">
+                          {s.figures.map((img: any) => (
+                            <figure class:list={['d-shot', `d-shot--${img.orientation}`]}>
+                              <img src={pimg(img.src)} alt={img.alt} />
+                              <figcaption>{img.caption}</figcaption>
+                            </figure>
+                          ))}
+                        </div>
+                      )}
+                    </section>
+                  )}
+
+                  {s.type === 'text' && (
+                    <section class="d-block">
+                      <h3 class="d-h3">{s.title}</h3>
+                      <p class="d-text">{s.text}</p>
+                    </section>
+                  )}
+
+                  {s.type === 'case' && (
+                    <section class="d-case">
+                      <h3 class="d-case__title">
+                        {splitCases && `${circled[s.number - 1] ?? s.number} `}
+                        {s.title}
+                      </h3>
+                      <dl class="d-rows">
+                        <div>
+                          <dt>{s.problemLabel ?? '문제'}</dt>
+                          <dd>{s.problem}</dd>
+                        </div>
+                        {s.cause && (
+                          <div>
+                            <dt>원인</dt>
+                            <dd>{s.cause}</dd>
+                          </div>
+                        )}
+                        <div>
+                          <dt>해결</dt>
+                          <dd>{s.solution}</dd>
+                        </div>
+                      </dl>
+                      {s.code && (
+                        <div class="d-code">
+                          <Code code={`${s.code.language === 'sql' ? '--' : '//'} ${s.code.caption}\n${s.code.content}`} lang={s.code.language} theme="github-dark" />
+                        </div>
+                      )}
+                      {s.states && (
+                        <table class="d-table">
+                          <caption>{s.states.caption}</caption>
+                          <thead>
+                            <tr>{s.states.headers.map((h: string) => <th>{h}</th>)}</tr>
+                          </thead>
+                          <tbody>
+                            {s.states.rows.map((r: string[]) => (
+                              <tr>{r.map((c) => <td>{c}</td>)}</tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      )}
+                      <dl class="d-rows">
+                        {s.result && (
+                          <div>
+                            <dt>결과</dt>
+                            <dd>
+                              {s.result.text}
+                              {s.result.table && (
+                                <table class="d-table">
+                                  <thead>
+                                    <tr>{s.result.table.headers.map((h: string) => <th>{h}</th>)}</tr>
+                                  </thead>
+                                  <tbody>
+                                    {s.result.table.rows.map((r: string[], i: number) => (
+                                      <tr class:list={{ 'is-hl': i === s.result.table.highlightRow }}>{r.map((c) => <td>{c}</td>)}</tr>
+                                    ))}
+                                  </tbody>
+                                </table>
+                              )}
+                              {s.result.table?.caption && <small class="d-cap">{s.result.table.caption}</small>}
+                            </dd>
+                          </div>
+                        )}
+                        {s.learned && (
+                          <div>
+                            <dt>배운 점</dt>
+                            <dd>{s.learned}</dd>
+                          </div>
+                        )}
+                      </dl>
+                      {s.figures && (
+                        <div class="d-shots d-shots--small">
+                          {s.figures.map((img: any) => (
+                            <figure class:list={['d-shot', `d-shot--${img.orientation}`]}>
+                              <img src={pimg(img.src)} alt={img.alt} />
+                              <figcaption>{img.caption}</figcaption>
+                            </figure>
+                          ))}
+                        </div>
+                      )}
+                    </section>
+                  )}
+                </>
+              );
+            })}
+          </article>
+        );
+      })
+    }
+  </body>
+</html>
