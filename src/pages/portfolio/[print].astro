@@ -20,7 +20,6 @@ const pimg = (src: string) =>
   /images\/(showmoa|pawmento|dipsource|actors-db)\/|images\/profile\./.test(src)
     ? asset('assets/print/' + src.split('/').slice(-2).join('-').replace(/\.\w+$/, '.jpg'))
     : asset(src);
-const skillNames = skillGroups.flatMap((g: any) => g.items.map((it: any) => it.name));
 const pad = (n: number) => String(n).padStart(2, '0');
 ---
 
@@ -38,10 +37,16 @@ const pad = (n: number) => String(n).padStart(2, '0');
         <div class="d-band__text">
           <h1 class="d-band__name">{profile.name}</h1>
           <p class="d-band__role">{profile.role} 포트폴리오</p>
-          <p class="d-band__intro">
-            {profile.tagline}<br />
-            {profile.intro.map((line: string) => <>{line}<br /></>)}
-          </p>
+          <dl class="d-band__stack" aria-label="기술 스택">
+            {
+              skillGroups.map((g: any) => (
+                <div>
+                  <dt>{g.category}</dt>
+                  <dd>{g.items.map((it: any) => <span>{it.name}</span>)}</dd>
+                </div>
+              ))
+            }
+          </dl>
           <dl class="d-band__contact">
             {
               profile.links.map((l: any) => (
@@ -59,9 +64,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
         </div>
         <img class="d-band__photo" src={pimg(profile.photo.src)} alt={profile.photo.alt} />
       </header>
-
-      <h2 class="d-h2">기술</h2>
-      <ul class="d-chips">{skillNames.map((n: string) => <li>{n}</li>)}</ul>
 
       <h2 class="d-h2">프로젝트</h2>
       <ol class="d-cards">

@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import Base from '../layouts/Base.astro';
 import ProjectRow from '../components/ProjectRow.astro';
 import Icon from '../components/Icon.astro';
-import { profile, about, highlights, skills, skillGroups, experience, projects, asset, formatPeriod, projectHref } from '../lib/content';
+import { profile, highlights, skills, skillGroups, experience, projects, asset, formatPeriod, projectHref } from '../lib/content';
 
 // PDF 크기 표시
 const fileSize = (href: string) => {
@@ -32,34 +32,20 @@ const bootcamp = experience.education.items[0] as any;
         <p class="hero__tagline" data-reveal style="--d:180ms">{profile.tagline}</p>
         <p class="hero__intro" data-reveal style="--d:280ms">{profile.intro.join(' ')}</p>
         <a class="button" href="#projects" data-reveal style="--d:380ms">프로젝트 보기 <Icon name="arrow-down" size={16} /></a>
-        <ul class="hero__social" aria-label="공개 프로필" data-reveal style="--d:460ms">
+        <ul class="hero__links" aria-label="연락처와 공개 프로필" data-reveal style="--d:460ms">
           {
             profile.links.map((l) => (
               <li>
+                <Icon name={l.type as any} size={18} />
+                <span class="visually-hidden">{l.label}: </span>
                 <a
-                  class="icon-button"
                   href={l.href}
                   target={l.type === 'email' ? undefined : '_blank'}
                   rel={l.type === 'email' ? undefined : 'noopener'}
-                  aria-label={l.type === 'email' ? `${l.label} 보내기` : `${l.label} (새 탭)`}
-                  title={l.text}
-                >
-                  <Icon name={l.type as any} />
-                </a>
+                >{l.text}{l.type !== 'email' && <span class="visually-hidden"> (새 탭)</span>}</a>
               </li>
             ))
           }
-          <li>
-            <a
-              class="icon-button"
-              href={asset(profile.resume.href)}
-              download={profile.resume.downloadName}
-              aria-label={`${profile.resume.label}${resumeSize ? ` (PDF, ${resumeSize})` : ''}`}
-              title={`이력서 PDF${resumeSize ? ` · ${resumeSize}` : ''}`}
-            >
-              <Icon name="download" />
-            </a>
-          </li>
         </ul>
       </div>
       <div class="hero__photo-wrap" data-reveal style="--d:200ms">
@@ -74,23 +60,14 @@ const bootcamp = experience.education.items[0] as any;
         />
       </div>
     </div>
-    <a class="hero__scroll" href="#about" aria-label="자기소개로 이동"><span></span></a>
+    <a class="hero__scroll" href="#highlights" aria-label="성과로 이동"><span></span></a>
   </section>
 
-  <!-- 소개 (자기소개) -->
-  <section id="about" class="section" aria-labelledby="about-title">
+  <!-- 숫자로 보는 성과 -->
+  <section id="highlights" class="section" aria-labelledby="highlights-title">
     <div class="container">
       <div class="section__head">
-        <h2 id="about-title" class="section__title">{about.title}</h2>
-      </div>
-      <div class="about">
-        <div class="about__body" data-reveal>
-          {about.paragraphs.map((para) => <p>{para}</p>)}
-        </div>
-        <aside class="about__quote" data-reveal style="--d:120ms">
-          <p class="about__quote-title">{about.whyBackend.title}</p>
-          <p>{about.whyBackend.text}</p>
-        </aside>
+        <h2 id="highlights-title" class="section__title">{highlights.title}</h2>
       </div>
       <ul class="stats">
         {

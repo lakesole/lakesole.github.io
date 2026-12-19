@@ -332,20 +332,40 @@ a:hover {
   max-width: 38em;
   color: var(--muted);
 }
-.hero__social {
-  display: flex;
-  gap: 10px;
+.hero__links {
+  display: grid;
+  gap: 8px;
   margin-top: 24px;
+}
+.hero__links li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.hero__links .icon {
+  flex: none;
+  color: var(--muted);
+}
+.hero__links a {
+  overflow-wrap: anywhere;
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 4px;
+}
+.hero__links a:hover {
+  color: var(--link);
+  text-decoration-color: currentColor;
 }
 .hero__photo-wrap {
   justify-self: center;
 }
 .hero__photo {
-  width: clamp(180px, 24vw, 280px);
-  aspect-ratio: 1;
+  width: clamp(170px, 20vw, 240px);
+  aspect-ratio: 294 / 362;
   object-fit: cover;
-  object-position: 50% 20%;
-  border-radius: 50%;
+  border-radius: 6px;
   border: 6px solid var(--surface);
   box-shadow: 0 12px 40px rgb(20 32 51 / 14%);
 }
@@ -1360,35 +1380,6 @@ a:hover {
 }
 
 /* ─── 홈: 소개 · 성과 · 기술 ──────────────────────────── */
-.about {
-  display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-  gap: 32px 56px;
-  padding-top: 24px;
-}
-.about__body p {
-  max-width: 40em;
-}
-.about__body p + p {
-  margin-top: 1em;
-}
-.about__quote {
-  align-self: start;
-  padding: 24px 26px;
-  border-radius: var(--radius);
-  background: var(--link);
-  color: #fff;
-  box-shadow: 0 14px 34px rgb(37 75 121 / 22%);
-}
-.about__quote-title {
-  margin-bottom: 8px;
-  font-weight: 800;
-  font-size: 1.05rem;
-}
-.about__quote p:last-child {
-  color: rgb(255 255 255 / 92%);
-  font-size: 0.95rem;
-}
 .stats {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1956,9 +1947,6 @@ a.skill__proj:focus-visible {
   .project-row:nth-child(even) .project-row__cover {
     order: 0;
   }
-  .about {
-    grid-template-columns: 1fr;
-  }
   .stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1994,7 +1982,7 @@ a.skill__proj:focus-visible {
     justify-self: start;
   }
   .hero__photo {
-    width: 112px;
+    width: 96px;
     border-width: 4px;
   }
   .contact__list {

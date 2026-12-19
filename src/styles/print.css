@@ -99,10 +99,31 @@ html.print-doc {
   margin-top: 6px;
   color: #9fb4cc;
 }
-.d-band__intro {
+.d-band__stack {
+  display: grid;
+  gap: 5px;
   margin-top: 16px;
-  font-size: 1.02rem;
-  line-height: 1.75;
+  font-size: 0.86rem;
+}
+.d-band__stack div {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  align-items: start;
+}
+.d-band__stack dt {
+  padding-top: 1px;
+  color: #9fb4cc;
+  font-weight: 700;
+}
+.d-band__stack dd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.d-band__stack span {
+  padding: 0 8px;
+  border: 1px solid rgb(255 255 255 / 28%);
+  border-radius: 999px;
   color: #f1f5f9;
 }
 .d-band__contact {

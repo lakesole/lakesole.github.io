@@ -1,13 +1,12 @@
 import * as simpleIcons from 'simple-icons';
 // content/ 아래 JSON을 빌드 시점에 읽어 온다. 문구는 모두 JSON에서 온다.
 import profile from '../../content/profile.json';
-import about from '../../content/about.json';
 import highlights from '../../content/highlights.json';
 import skills from '../../content/skills.json';
 import experience from '../../content/experience.json';
 import projectsIndex from '../../content/projects.json';
 
-export { profile, about, highlights, skills, experience };
+export { profile, highlights, skills, experience };
 
 export type Period = { start: string; end: string | null; label?: string };
 export type Link = { type: string; label: string; href: string; note?: string };
