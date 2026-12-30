@@ -71,10 +71,10 @@ const pad = (n: number) => String(n).padStart(2, '0');
           list.map((p: any, i: number) => (
             <li class="d-card">
               <p class="d-card__title">
-                {pad(i + 1)}. {p.title} — {p.subtitle}
+                {pad(i + 1)}. {p.title}: {p.subtitle}
               </p>
               <p class="d-card__meta">
-                {formatPeriod(p.period)} · {p.team} · {p.role}
+                {formatPeriod(p.period)}, {p.team}, {p.role}
               </p>
               <ul class="d-card__points">{p.highlights.slice(0, 2).map((h: string) => <li>{h}</li>)}</ul>
             </li>
@@ -107,7 +107,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
             <p class="d-eyebrow">PROJECT {pad(n + 1)}</p>
             <div class="d-project__head">
               <h2 class="d-h1">
-                {d.title} — {d.subtitle}
+                {d.title}: {d.subtitle}
               </h2>
               {p.brand?.logo && (
                 <span class:list={['d-logo', `d-logo--${p.brand.theme}`]} style={`background:${p.brand.bg}`}>
@@ -130,12 +130,12 @@ const pad = (n: number) => String(n).padStart(2, '0');
                   <td>
                     {d.links.map((l: any, i: number) => (
                       <>
-                        {i > 0 && ' · '}
+                        {i > 0 && ', '}
                         <a href={l.href}>{host(l.href)}</a>
                         {l.note && <small> ({l.note})</small>}
                       </>
                     ))}
-                    {d.links.length > 0 && ' · '}
+                    {d.links.length > 0 && ', '}
                     <a href={`${site}/projects/${p.id}/`}>웹 상세 페이지</a>
                   </td>
                 </tr>
@@ -151,7 +151,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
                 <>
                   {caseHeader && (
                     <header class="d-case-page">
-                      <p class="d-eyebrow">PROJECT {pad(n + 1)} · 문제 해결</p>
+                      <p class="d-eyebrow">PROJECT {pad(n + 1)} 문제 해결</p>
                       <h2 class="d-h1">{p.title}에서 해결한 문제</h2>
                     </header>
                   )}
@@ -200,6 +200,22 @@ const pad = (n: number) => String(n).padStart(2, '0');
                     </section>
                   )}
 
+                  {s.type === 'diagram' && (
+                    <section class="d-block d-diagrams">
+                      <h3 class="d-h3">{s.title}</h3>
+                      {s.note && <p class="d-note d-note--lead">{s.note}</p>}
+                      <div class:list={{ 'd-diagram-pair': s.images.length === 2 && s.images.every((im: any) => im.height > im.width) }}>
+                      {s.images.map((img: any) => (
+                        <figure class="d-diagram">
+                          {img.caption && <figcaption>{img.caption}</figcaption>}
+                          <img src={pimg(img.src)} alt={img.alt} />
+                          {img.desc && <p class="d-note">{img.desc}</p>}
+                        </figure>
+                      ))}
+                      </div>
+                    </section>
+                  )}
+
                   {s.type === 'architecture' && (
                     <section class="d-block">
                       <h3 class="d-h3">{s.title}</h3>
@@ -220,6 +236,13 @@ const pad = (n: number) => String(n).padStart(2, '0');
                         ))}
                       </ol>
                       {s.note && <p class="d-note">{s.note}</p>}
+                      {s.images?.map((img: any) => (
+                        <figure class="d-diagram">
+                          {img.caption && <figcaption>{img.caption}</figcaption>}
+                          <img src={pimg(img.src)} alt={img.alt} />
+                          {img.desc && <p class="d-note">{img.desc}</p>}
+                        </figure>
+                      ))}
                     </section>
                   )}
 

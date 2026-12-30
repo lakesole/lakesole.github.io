@@ -46,7 +46,7 @@ const secondary = p.links.filter((l: any) => !(primary?.external && l.href === p
     <p class="project-row__summary">{p.summary}</p>
     <dl class="project-row__facts">
       <div><dt>기간</dt><dd>{formatPeriod(p.period)}</dd></div>
-      <div><dt>담당</dt><dd>{p.team} · {p.role}</dd></div>
+      <div><dt>담당</dt><dd>{p.team}, {p.role}</dd></div>
     </dl>
     <p class="project-row__label">대표 결과</p>
     <ul class="project-row__results">
@@ -65,7 +65,7 @@ const secondary = p.links.filter((l: any) => !(primary?.external && l.href === p
             rel={primary.external ? 'noopener' : undefined}
           >
             {primary.label}
-            <span class="visually-hidden"> — {p.title}{primary.external ? ' (새 탭)' : ''}</span>
+            <span class="visually-hidden">, {p.title}{primary.external ? ' (새 탭)' : ''}</span>
             <Icon name={primary.external ? 'external' : 'arrow-right'} size={16} />
           </a>
         )

@@ -15,7 +15,12 @@ for f in public/assets/images/profile.webp public/assets/images/showmoa/* public
          public/assets/images/dipsource/* public/assets/images/actors-db/*; do
   dir=$(basename "$(dirname "$f")")
   name=$(basename "$f"); name="${name%.*}"
-  sips -s format jpeg -s formatOptions 72 -Z 1100 "$f" --out "$PRINT_DIR/$dir-$name.jpg" >/dev/null
+  # 설계 다이어그램(글자가 작음)은 크게, 화면 캡처는 작게
+  case "$name" in
+    diagram-*|erd|flow-*) size=2600; q=70 ;;
+    *) size=1100; q=72 ;;
+  esac
+  sips -s format jpeg -s formatOptions "$q" -Z "$size" "$f" --out "$PRINT_DIR/$dir-$name.jpg" >/dev/null
 done
 
 PROFILE="$(mktemp -d)"

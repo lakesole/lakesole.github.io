@@ -10,12 +10,12 @@
       "value": "2026.08.29 – 2026.10.02 (5주)"
     },
     {
-      "key": "팀 · 역할",
-      "value": "4인 팀 · 지도·검색 도메인 백엔드, PO(기획·PRD·API 명세)"
+      "key": "팀과 역할",
+      "value": "4인 팀, 지도와 검색 도메인 백엔드, PO(기획, PRD, API 명세)"
     },
     {
       "key": "기술",
-      "value": "Spring Boot · JPA · PostgreSQL · PostGIS · Docker Compose · KOPIS Open API · Naver Maps · Naver 지역 검색"
+      "value": "Spring Boot, JPA, PostgreSQL, PostGIS, Docker Compose, KOPIS Open API, Naver Maps, Naver 지역 검색"
     }
   ],
   "links": [
@@ -39,7 +39,7 @@
         {
           "src": "assets/images/showmoa/hyehwa-map.webp",
           "alt": "혜화역 검색 후 지도 화면",
-          "caption": "「혜화역」 검색 — 역 위치로 지도를 옮기고 공연장 선택",
+          "caption": "'혜화역'을 검색하면 역 위치로 지도가 옮겨집니다.",
           "width": 397,
           "height": 854,
           "orientation": "portrait"
@@ -47,10 +47,36 @@
         {
           "src": "assets/images/showmoa/venue-sheet.webp",
           "alt": "세종문화회관 공연 목록 화면",
-          "caption": "공연장 선택 — 세종문화회관의 공연 45개 목록",
+          "caption": "세종문화회관을 누르면 공연 45개 목록이 나옵니다.",
           "width": 390,
           "height": 848,
           "orientation": "portrait"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "title": "주요 구현",
+      "items": [
+        {
+          "label": "지도 범위 조회 API",
+          "text": "지도 화면의 남서쪽과 북동쪽 좌표 안에 있는 공연장을 내 위치에서 가까운 순으로 반환"
+        },
+        {
+          "label": "통합 검색 API",
+          "text": "지역명, 극장명과 공연명, 주소, 역과 랜드마크 순서로 검색"
+        },
+        {
+          "label": "KOPIS 데이터 연동",
+          "text": "공연 약 1,800건과 공연장 좌표를 가져와 저장"
+        },
+        {
+          "label": "지하철역과 랜드마크 검색",
+          "text": "네이버 지역 검색 결과 중 교통, 공공기관, 문화시설 같은 장소 분류만 사용"
+        },
+        {
+          "label": "PO 역할",
+          "text": "지도 탐색을 MVP로 정하고 PRD와 프론트 연동용 API 명세 작성"
         }
       ]
     },
@@ -60,7 +86,7 @@
       "steps": [
         {
           "name": "지도 화면",
-          "desc": "화면 범위·내 위치"
+          "desc": "화면 범위와 내 위치"
         },
         {
           "name": "TheatreController",
@@ -68,7 +94,7 @@
         },
         {
           "name": "TheatreService",
-          "desc": "검증·검색 순서"
+          "desc": "검증과 검색 순서"
         },
         {
           "name": "TheatreRepository",
@@ -79,38 +105,48 @@
           "desc": ""
         }
       ],
-      "note": "검색어가 지역·극장·공연명 어디에도 없으면 TheatreService가 네이버 지오코딩 → 지역 검색 API 순으로 위치를 찾아 지도를 그곳으로 옮깁니다."
+      "note": "검색어가 지역, 극장, 공연명 어디에도 없으면 TheatreService가 네이버 지오코딩, 그다음 지역 검색 API 순서로 위치를 찾아 지도를 그곳으로 옮깁니다."
     },
     {
-      "type": "list",
-      "title": "주요 구현",
-      "items": [
+      "type": "diagram",
+      "title": "ERD",
+      "note": "PostgreSQL 18과 PostGIS, 테이블 6개",
+      "images": [
         {
-          "label": "지도 범위 조회 API",
-          "text": "지도 화면의 남서·북동 좌표 안에 있는 공연장을 내 위치에서 가까운 순으로 반환"
+          "src": "assets/images/showmoa/erd.webp",
+          "alt": "ShowMoa ERD: users와 performances가 wishlists로 연결되고, theatres 한 곳에 여러 performances가 속하며, performances에 performance_intro_images와 performance_ticketing_sites가 딸린다.",
+          "width": 2400,
+          "height": 1425
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "title": "API 로직",
+      "images": [
+        {
+          "src": "assets/images/showmoa/flow-map.webp",
+          "alt": "지도 범위 조회 로직 순서도: 지도 이동이 멈추면 네 모서리 좌표를 받아 좌표를 검증하고, 위도, 경도 BETWEEN으로 범위 안 극장을 좁힌 뒤 ST_Distance 거리순으로 정렬한다. 그 극장들의 공연을 IN 조건으로 한 번에 조회해 종료 공연을 빼고, 극장별 공연 수와 가장 가까운 극장 표시(isNearest)를 담아 마커용 목록으로 응답한다.",
+          "width": 1139,
+          "height": 1822,
+          "caption": "지도 범위 조회",
+          "desc": "GET /api/theatres: 화면 네 모서리 좌표 안의 극장을 내 위치에서 가까운 순서로 보여 줍니다.",
+          "maxWidth": 520
         },
         {
-          "label": "통합 검색 API",
-          "text": "지역명 → 극장명·공연명 → 주소·역·랜드마크 순서로 검색"
-        },
-        {
-          "label": "KOPIS 데이터 연동",
-          "text": "공연 약 1,800건과 공연장 좌표를 가져와 저장"
-        },
-        {
-          "label": "지하철역·랜드마크 검색",
-          "text": "네이버 지역 검색 결과 중 교통·공공기관·문화시설 같은 장소 분류만 사용"
-        },
-        {
-          "label": "PO 역할",
-          "text": "지도 탐색을 MVP로 정하고 PRD와 프론트 연동용 API 명세 작성"
+          "src": "assets/images/showmoa/flow-search.webp",
+          "alt": "통합 검색 로직 순서도: 키워드를 검증, 정리한 뒤 1순위 지역(sido, gugun), 2순위 극장명, 공연명으로 찾으면 PostGIS 거리순으로 정렬해 극장 목록을 응답한다. 없으면 3순위 네이버 지오코딩, 그다음 네이버 지역검색(교통, 공공, 문화, 쇼핑복합 분류만)으로 좌표를 찾아 위치를 응답하고, 그래도 없으면 빈 목록, 외부 API 오류면 GEOCODING_FAILED를 돌려준다.",
+          "width": 2070,
+          "height": 2865,
+          "caption": "통합 검색",
+          "desc": "GET /api/theatres/search: 지역, 극장명과 공연명, 주소, 장소 순서로 찾습니다."
         }
       ]
     },
     {
       "type": "case",
       "number": 1,
-      "title": "거리 계산·정렬을 DB로 옮겨 응답 시간 단축",
+      "title": "거리 계산과 정렬을 DB로 옮겨 응답 시간 단축",
       "problem": "지도를 움직일 때마다 화면 안 공연장을 가까운 순으로 보여 줘야 하는데, 응답 시간이 13~20ms로 들쭉날쭉했습니다.",
       "cause": "화면 범위 안의 공연장을 Java로 가져온 뒤 하버사인 공식으로 거리를 계산하고 정렬했습니다. DB가 걸러 낸 데이터를 애플리케이션이 한 번 더 처리하는 구조였습니다.",
       "solution": "거리 계산과 정렬을 PostGIS의 ST_Distance로 옮겨, DB가 정렬까지 끝낸 결과만 받도록 바꿨습니다. 두 방식의 응답 시간이 서버 로그에 찍히게 해서 같은 조건으로 비교했습니다.",
@@ -133,7 +169,7 @@
               "13~20ms"
             ],
             [
-              "PostGIS 쿼리로 계산·정렬",
+              "PostGIS 쿼리로 계산하고 정렬",
               "3ms대"
             ]
           ],
@@ -145,17 +181,17 @@
     {
       "type": "case",
       "number": 2,
-      "title": "「안산시」 검색에 서울 공연장이 섞이던 문제",
-      "problem": "「안산시」를 검색하면 안산 공연장과 함께, 이름에 '안산'이 들어간 서울 공연장도 같이 나왔습니다.",
-      "cause": "지역명·극장명·공연명을 한꺼번에 검색해 결과를 합쳤기 때문에, 사용자가 지역을 찾으려는 의도를 구분하지 못했습니다.",
-      "solution": "검색에 우선순위를 두었습니다. 지역명이 맞으면 그 결과만 쓰고, 맞는 지역이 없을 때만 극장명·공연명을 검색합니다.",
+      "title": "'안산시' 검색에 서울 공연장이 섞이던 문제",
+      "problem": "'안산시'를 검색하면 안산 공연장과 함께, 이름에 '안산'이 들어간 서울 공연장도 같이 나왔습니다.",
+      "cause": "지역명, 극장명, 공연명을 한꺼번에 검색해 결과를 합쳤기 때문에, 사용자가 지역을 찾으려는 의도를 구분하지 못했습니다.",
+      "solution": "검색에 우선순위를 두었습니다. 지역명이 맞으면 그 결과만 쓰고, 맞는 지역이 없을 때만 극장명과 공연명을 검색합니다.",
       "code": {
         "language": "java",
         "caption": "TheatreService",
-        "content": "// 1순위: 지역명 → 지역이 없을 때만 2순위: 극장명·공연명\nList<Theatre> byRegion = theatreRepository\n        .findBySidoContainingOrGugunContaining(keyword, keyword);\nif (!byRegion.isEmpty()) {\n    byRegion.forEach(t -> mergedIds.add(t.getId()));\n} else {\n    // 극장명 + 공연명이 들어간 공연장을 합친다\n}\nif (mergedIds.isEmpty()) {\n    // 3순위: 지오코딩 → 지역 검색으로 위치를 찾아 지도를 옮긴다\n}"
+        "content": "// 1순위: 지역명 → 지역이 없을 때만 2순위: 극장명, 공연명\nList<Theatre> byRegion = theatreRepository\n        .findBySidoContainingOrGugunContaining(keyword, keyword);\nif (!byRegion.isEmpty()) {\n    byRegion.forEach(t -> mergedIds.add(t.getId()));\n} else {\n    // 극장명 + 공연명이 들어간 공연장을 합친다\n}\nif (mergedIds.isEmpty()) {\n    // 3순위: 지오코딩 → 지역 검색으로 위치를 찾아 지도를 옮긴다\n}"
       },
       "result": {
-        "text": "「안산시」를 검색하면 안산 지역 공연장만 거리순으로 나오도록 바뀌었습니다."
+        "text": "'안산시'를 검색하면 안산 지역 공연장만 거리순으로 나오도록 바뀌었습니다."
       },
       "learned": "검색 기능은 결과를 많이 보여 주는 것보다, 사용자가 무엇을 찾으려는지 먼저 정하는 것이 중요했습니다."
     },

@@ -14,12 +14,12 @@
       "value": "2026.11 – 진행 중"
     },
     {
-      "key": "팀 · 역할",
-      "value": "5인 팀 · 회원·인증·약관 도메인 백엔드, PO"
+      "key": "팀과 역할",
+      "value": "5인 팀, 회원과 인증, 약관 도메인 백엔드"
     },
     {
       "key": "기술",
-      "value": "Java · Spring Boot · Spring Security · JWT · JPA · PostgreSQL · 헥사고날 아키텍처"
+      "value": "Java, Spring Boot, Spring Security, JWT, JPA, PostgreSQL, 헥사고날 아키텍처"
     }
   ],
   "links": [
@@ -43,7 +43,7 @@
         {
           "src": "assets/images/pawmento/login.webp",
           "alt": "로그인 화면",
-          "caption": "로그인 — 이메일 로그인과 카카오·구글 소셜 로그인",
+          "caption": "이메일 로그인과 카카오, 구글 소셜 로그인",
           "width": 469,
           "height": 1026,
           "orientation": "portrait"
@@ -51,8 +51,73 @@
         {
           "src": "assets/images/pawmento/settings.webp",
           "alt": "설정 화면",
-          "caption": "설정 — 반려동물 프로필, 가족, 계정·약관 메뉴",
+          "caption": "설정 화면의 반려동물 프로필, 가족, 계정, 약관 메뉴",
           "width": 389,
+          "height": 850,
+          "orientation": "portrait"
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "title": "시스템 구성",
+      "note": "브라우저는 HttpOnly 쿠키에 담긴 JWT로 API를 부릅니다. 점선은 키가 있을 때만 쓰는 외부 서비스입니다.",
+      "images": [
+        {
+          "src": "assets/images/pawmento/diagram-system.webp",
+          "alt": "PawMento 시스템 구성도: 브라우저(PWA)가 nginx를 거쳐 Next.js 화면과 Spring Boot REST API로 나뉘고, API는 PostgreSQL, 파일 저장소와 소셜 로그인, SMTP, 네이버 지도, 공공데이터포털, Gemini 외부 서비스를 사용한다. GitHub Actions가 이미지를 빌드해 개발 서버 Docker Compose로 배포한다.",
+          "width": 2011,
+          "height": 1401
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "title": "주요 구현",
+      "items": [
+        {
+          "label": "로그인",
+          "text": "JWT 기반 자체 로그인(이메일 인증번호 확인 후 가입), 카카오와 구글 소셜 로그인"
+        },
+        {
+          "label": "계정 연동",
+          "text": "한 회원에 여러 로그인 방법을 연결 (같은 이메일 중복 가입은 막음)"
+        },
+        {
+          "label": "가족 계정",
+          "text": "초대 코드로 한 반려동물의 기록 권한을 공유 (소유주와 가족 두 역할)"
+        },
+        {
+          "label": "예외 구조",
+          "text": "회원 도메인 예외를 공통 구조로 통합"
+        },
+        {
+          "label": "구조 기준",
+          "text": "헥사고날 구조 기준을 문서화하고 샘플 API로 계층별 책임을 보여 줘 팀 공통 구조로 사용"
+        }
+      ],
+      "figures": [
+        {
+          "src": "assets/images/pawmento/family-invite.webp",
+          "alt": "가족 초대 코드 화면",
+          "caption": "시간 제한이 있는 가족 초대 코드",
+          "width": 394,
+          "height": 849,
+          "orientation": "portrait"
+        },
+        {
+          "src": "assets/images/pawmento/family-members.webp",
+          "alt": "함께 기록하는 가족 화면",
+          "caption": "보호자와 가족 역할을 나눠 보여 주는 가족 목록",
+          "width": 392,
+          "height": 848,
+          "orientation": "portrait"
+        },
+        {
+          "src": "assets/images/pawmento/terms.webp",
+          "alt": "약관과 정책 화면",
+          "caption": "약관과 정책 화면 (약관 도메인)",
+          "width": 391,
           "height": 850,
           "orientation": "portrait"
         }
@@ -78,7 +143,7 @@
         },
         {
           "name": "핵심",
-          "code": "application · domain",
+          "code": "application, domain",
           "items": [
             {
               "name": "port/in",
@@ -103,70 +168,74 @@
               "desc": "DB 저장"
             },
             {
-              "name": "oauth · mail",
+              "name": "oauth, mail",
               "desc": "외부 서비스"
             }
           ]
         }
       ],
-      "note": "기록 작성 기능으로 구조 샘플(API)을 만들고 규칙 문서를 써서, 팀원들이 같은 구조로 도메인을 만들 수 있게 했습니다. 업무 규칙(service)이 DB나 외부 API를 직접 알지 않기 때문에, 저장 방식이나 외부 서비스가 바뀌어도 핵심 코드는 그대로 둘 수 있습니다."
+      "note": "기록 작성 기능으로 구조 샘플(API)을 만들고 규칙 문서를 써서, 팀원들이 같은 구조로 도메인을 만들 수 있게 했습니다. 업무 규칙(service)이 DB나 외부 API를 직접 알지 않기 때문에, 저장 방식이나 외부 서비스가 바뀌어도 핵심 코드는 그대로 둘 수 있습니다.",
+      "images": [
+        {
+          "src": "assets/images/pawmento/diagram-hexagonal.webp",
+          "alt": "헥사고날 구조 예시(위에서 아래로): PATCH /api/v1/me/profile 요청이 adapter/in/web의 MemberController를 거쳐 member 도메인 핵심으로 들어간다. 핵심 안에서 UpdateFeedProfileUseCase 입력 포트가 UpdateFeedProfileService를 부르고, 서비스는 FeedProfile을 검증한 뒤 FeedProfilePort, FeedProfileMediaPort 출력 포트를 쓴다. adapter/out의 FeedProfilePersistenceAdapter가 member_feed_profile 테이블에 저장하고, FeedProfileMediaAdapter는 media 도메인의 입력 포트만 호출한다.",
+          "width": 2011,
+          "height": 2419,
+          "caption": "피드 프로필 저장 예시",
+          "desc": "핵심은 포트만 알고, 저장과 다른 도메인 호출은 어댑터가 맡습니다. 다른 도메인은 그 도메인의 입력 포트로만 부르며, 이 규칙은 import를 읽는 구조 테스트가 CI에서 막습니다.",
+          "maxWidth": 640
+        }
+      ]
     },
     {
-      "type": "list",
-      "title": "주요 구현",
-      "items": [
+      "type": "diagram",
+      "title": "ERD",
+      "note": "제가 맡은 member, family 도메인 위주입니다.",
+      "images": [
         {
-          "label": "로그인",
-          "text": "JWT 기반 자체 로그인(이메일 인증번호 확인 후 가입), 카카오·구글 소셜 로그인"
+          "src": "assets/images/pawmento/erd-member.webp",
+          "alt": "PawMento 회원, 인증 ERD: member 테이블에 social_account(로그인 방법 0~N), member_feed_profile(media_assets의 프로필, 커버 사진 참조), member_consent(동의 이력), member_restore_token(복구 토큰), social_link_state(연결 확인값)가 연결된다.",
+          "width": 2011,
+          "height": 2011,
+          "caption": "회원과 인증",
+          "desc": "소셜 계정을 별도 테이블로 분리해 한 회원이 비밀번호, 구글, 카카오 로그인을 함께 가질 수 있습니다. 비밀번호는 0~1개라 member의 null 허용 칸으로, 소셜 계정은 여러 개라 외래 키로 참조합니다."
         },
         {
-          "label": "계정 연동",
-          "text": "한 회원에 여러 로그인 방법을 연결 (같은 이메일 중복 가입은 막음)"
-        },
-        {
-          "label": "가족 계정",
-          "text": "초대 코드로 한 반려동물의 기록 권한을 공유 (소유주·가족 두 역할)"
-        },
-        {
-          "label": "예외 구조",
-          "text": "회원 도메인 예외를 공통 구조로 통합"
-        },
-        {
-          "label": "구조 기준",
-          "text": "헥사고날 구조 기준을 문서화하고 샘플 API로 계층별 책임을 보여 줘 팀 공통 구조로 사용"
+          "src": "assets/images/pawmento/erd-family.webp",
+          "alt": "PawMento 반려동물, 가족 ERD: member가 pets를 소유(owner_member_id)하고, pet_family_members가 반려동물과 가족 회원을 잇고, pet_invite_codes가 반려동물별 초대 코드 해시를 저장한다.",
+          "width": 2011,
+          "height": 823,
+          "caption": "반려동물과 가족",
+          "desc": "소유주는 pets.owner_member_id, 가족은 pet_family_members로 연결합니다. 초대 코드는 해시만 저장하고 반려동물마다 살아 있는 코드는 1개입니다."
         }
-      ],
-      "figures": [
+      ]
+    },
+    {
+      "type": "diagram",
+      "title": "인증과 가족 초대 흐름",
+      "images": [
         {
-          "src": "assets/images/pawmento/family-invite.webp",
-          "alt": "가족 초대 코드 화면",
-          "caption": "가족 초대 — 시간 제한이 있는 초대 코드",
-          "width": 394,
-          "height": 849,
-          "orientation": "portrait"
+          "src": "assets/images/pawmento/diagram-auth.webp",
+          "alt": "인증 흐름도. ① 요청마다 인증 확인: 쿠키 토큰의 서명, 만료 확인(실패 시 401), 토큰 버전과 회원 auth_version 비교(다르면 401), 권한 확인(거부 시 403) 후 컨트롤러에 회원 id만 전달. ② 응답 직전 연장 필터: 발급 5분이 지나지 않았으면 쿠키 그대로, ADMIN 토큰이면 연장하지 않고, 쿠키를 지우는 응답(탈퇴, 동의 거절)이면 새 쿠키를 넣지 않으며, 그 밖에는 같은 회원, 역할, 세대로 새 1시간 토큰을 HttpOnly, SameSite=Lax 쿠키로 발급한다.",
+          "width": 2011,
+          "height": 1141,
+          "caption": "토큰 검증과 슬라이딩 만료",
+          "desc": "refresh 토큰 없이, 발급 5분이 지난 토큰으로 요청하면 새 1시간 토큰으로 바꿉니다. 탈퇴하면 auth_version이 올라 이전 토큰은 통과하지 못합니다."
         },
         {
-          "src": "assets/images/pawmento/family-members.webp",
-          "alt": "함께 기록하는 가족 화면",
-          "caption": "가족 목록 — 보호자·가족 역할 구분",
-          "width": 392,
-          "height": 848,
-          "orientation": "portrait"
-        },
-        {
-          "src": "assets/images/pawmento/terms.webp",
-          "alt": "약관·정책 화면",
-          "caption": "약관·정책 — 약관 도메인",
-          "width": 391,
-          "height": 850,
-          "orientation": "portrait"
+          "src": "assets/images/pawmento/diagram-invite.webp",
+          "alt": "가족 초대 코드 시퀀스 다이어그램: 소유주가 코드를 요청하면 반려동물 행을 잠그고 소유주인지 확인한 뒤 예전 코드를 지우고 HMAC-SHA256 해시만 10분간 저장한다. 가족이 코드로 가입하면 회원 행을 잠그고, 코드 해시로 반려동물을 찾아 그 행 잠금을 기다린 뒤 코드를 다시 조회해 유효하면 pet_family_members에 저장한다.",
+          "width": 2400,
+          "height": 2160,
+          "caption": "가족 초대 코드 발급과 가입",
+          "desc": "코드는 해시로만 저장하고, 가입은 반려동물 행 잠금을 얻은 뒤 코드를 다시 읽어 확인합니다 (TOCTOU 방지)."
         }
       ]
     },
     {
       "type": "case",
       "number": 1,
-      "title": "회원 탈퇴 · 데이터 정리 설계",
+      "title": "회원 탈퇴와 데이터 정리 설계",
       "problem": "탈퇴를 누르자마자 지우면 실수로 탈퇴한 회원이 기록을 모두 잃고, 계속 남겨 두면 개인정보를 불필요하게 보관하게 됩니다.",
       "problemLabel": "고민",
       "solution": "탈퇴 전에 한 번 더 확인하고, 탈퇴 후 30일은 보관하면서 그동안 로그인하면 본인 확인 뒤 복구할 수 있게 했습니다. 30일이 지나면 매일 새벽 스케줄러가 회원 데이터를 완전히 삭제합니다.",
@@ -195,17 +264,17 @@
           ],
           [
             "소셜 연결 끊기 실패",
-            "—",
+            "",
             "삭제는 진행하고 연결 끊기만 재시도"
           ]
         ]
       },
-      "learned": "탈퇴를 ‘30일 보관·복구’와 ‘완전 삭제’ 두 단계로 나누면서, 상태마다 로그인 처리(보관 중엔 본인 확인 뒤 복구, 기한이 지나면 401)와 외부 연동 실패(소셜 연결 끊기가 실패해도 삭제는 진행하고 끊기만 재시도)까지 정해야 했습니다. 기능은 상태와 실패 경우를 먼저 정리해야 안정적으로 만들 수 있다는 것을 배웠습니다.",
+      "learned": "탈퇴를 ‘30일 보관과 복구’, ‘완전 삭제’ 두 단계로 나누면서, 상태마다 로그인 처리(보관 중엔 본인 확인 뒤 복구, 기한이 지나면 401)와 외부 연동 실패(소셜 연결 끊기가 실패해도 삭제는 진행하고 끊기만 재시도)까지 정해야 했습니다. 기능은 상태와 실패 경우를 먼저 정리해야 안정적으로 만들 수 있다는 것을 배웠습니다.",
       "figures": [
         {
           "src": "assets/images/pawmento/account-settings.webp",
           "alt": "내 계정 설정 화면",
-          "caption": "내 계정 설정 — 소셜 계정 연동과 회원 탈퇴",
+          "caption": "내 계정 설정의 소셜 계정 연동과 회원 탈퇴",
           "width": 390,
           "height": 850,
           "orientation": "portrait"
@@ -215,7 +284,7 @@
   ],
   "heroArt": {
     "src": "assets/images/pawmento/watercolor-dogs.webp",
-    "alt": "함께 걷는 강아지 세 마리 수채화 — PawMento 서비스 일러스트",
+    "alt": "함께 걷는 강아지 세 마리 수채화 (PawMento 서비스 일러스트)",
     "width": 1438,
     "height": 602
   }

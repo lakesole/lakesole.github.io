@@ -363,7 +363,7 @@ a:hover {
 }
 .hero__photo {
   width: clamp(170px, 20vw, 240px);
-  aspect-ratio: 294 / 362;
+  aspect-ratio: 278 / 354;
   object-fit: cover;
   border-radius: 6px;
   border: 6px solid var(--surface);
@@ -762,6 +762,51 @@ a:hover {
   max-width: 46em;
   color: var(--muted);
   font-size: 0.95rem;
+}
+.block__lead {
+  margin-bottom: 16px;
+  max-width: 46em;
+  color: var(--muted);
+}
+/* 설계 다이어그램 (시스템 구성 · 로직 · ERD 이미지) */
+.block__figs {
+  margin-top: 28px;
+}
+.diagram-figs {
+  display: grid;
+  gap: 28px;
+}
+.diagram-fig__title {
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+.diagram-fig__link {
+  display: block;
+  overflow-x: auto;
+  padding: clamp(10px, 2vw, 18px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+  cursor: zoom-in;
+}
+.diagram-fig__link img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.diagram-fig__link:hover,
+.diagram-fig__link:focus-visible {
+  border-color: var(--link);
+}
+.diagram-fig__desc {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.diagram-figs__hint {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 0.8rem;
 }
 .notice {
   display: inline-block;
@@ -1502,9 +1547,9 @@ a:hover {
   white-space: nowrap;
 }
 .skill__proj + .skill__proj::before {
-  content: '·';
+  content: ',';
   display: inline-block;
-  margin: 0 6px;
+  margin: 0 6px 0 0;
   color: var(--muted);
   font-weight: 400;
 }

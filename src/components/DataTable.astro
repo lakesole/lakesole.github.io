@@ -20,7 +20,7 @@ const { table, emphasis = false } = Astro.props;
               j === 0 ? (
                 <th scope="row" data-label={table.headers[j]}>{cell}</th>
               ) : (
-                <td data-label={table.headers[j]}>{cell || '—'}</td>
+                <td data-label={table.headers[j]}>{cell}</td>
               ),
             )}
           </tr>

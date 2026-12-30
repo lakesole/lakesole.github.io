@@ -1,0 +1,25 @@
+---
+// 설계 다이어그램 이미지 묶음 (누르면 원본 크기로 새 탭)
+import { asset } from '../lib/content';
+interface Props {
+  images: any[];
+}
+const { images } = Astro.props;
+// minWidth: 글자가 읽히는 최소 폭(넘치면 가로 스크롤), maxWidth: 너무 커지지 않게 할 최대 폭
+const style = (im: any) =>
+  im.minWidth ? `width:max(100%, ${im.minWidth}px);max-width:none` : im.maxWidth ? `max-width:${im.maxWidth}px;margin-inline:auto` : undefined;
+---
+
+<div class="diagram-figs">
+  {images.map((img: any) => (
+    <figure class="diagram-fig">
+      {img.caption && <figcaption class="diagram-fig__title">{img.caption}</figcaption>}
+      <a href={asset(img.src)} target="_blank" rel="noopener" class="diagram-fig__link">
+        <img src={asset(img.src)} alt={img.alt} width={img.width} height={img.height} loading="lazy" decoding="async" style={style(img)} />
+        <span class="visually-hidden">원본 크기로 보기 (새 탭)</span>
+      </a>
+      {img.desc && <p class="diagram-fig__desc">{img.desc}</p>}
+    </figure>
+  ))}
+</div>
+<p class="diagram-figs__hint">{images.some((im) => im.minWidth) ? '옆으로 밀어 보거나, ' : ''}이미지를 누르면 원본 크기로 볼 수 있습니다.</p>

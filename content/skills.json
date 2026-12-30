@@ -59,30 +59,6 @@
       ]
     },
     {
-      "category": "Frontend",
-      "items": [
-        {
-          "name": "HTML",
-          "icon": "html5"
-        },
-        {
-          "name": "CSS",
-          "icon": "css"
-        },
-        {
-          "name": "JavaScript",
-          "icon": "javascript"
-        },
-        {
-          "name": "React",
-          "icon": "react",
-          "match": [
-            "React"
-          ]
-        }
-      ]
-    },
-    {
       "category": "Database",
       "items": [
         {
@@ -94,7 +70,7 @@
         },
         {
           "name": "PostGIS",
-          "note": "공간 쿼리 기반 거리 계산·정렬",
+          "note": "공간 쿼리로 거리 계산과 정렬",
           "match": [
             "PostGIS"
           ]
@@ -121,8 +97,8 @@
           ]
         },
         {
-          "name": "Nginx · Certbot",
-          "note": "HTTPS 배포 실습",
+          "name": "Nginx",
+          "note": "리버스 프록시, Certbot으로 HTTPS 적용 실습",
           "icon": "nginx"
         }
       ]
@@ -133,7 +109,7 @@
         {
           "name": "Swagger",
           "icon": "swagger",
-          "note": "API 문서화·테스트",
+          "note": "API 문서와 테스트",
           "projects": [
             "showmoa"
           ]
@@ -144,8 +120,8 @@
           "note": "API 호출 테스트"
         },
         {
-          "name": "Git · GitHub",
-          "note": "브랜치·PR·코드 리뷰 기반 협업",
+          "name": "Git, GitHub",
+          "note": "브랜치, PR, 코드 리뷰로 협업",
           "icon": "github"
         }
       ]

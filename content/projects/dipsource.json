@@ -10,12 +10,12 @@
       "value": "2026.10.30 – 2026.11.11 (2주)"
     },
     {
-      "key": "팀 · 역할",
-      "value": "5인 팀 · 회원·로그인·관리자 백엔드"
+      "key": "팀과 역할",
+      "value": "5인 팀, 회원과 로그인, 관리자 백엔드"
     },
     {
       "key": "기술",
-      "value": "Spring Boot · Spring Security · OAuth2 · JWT · JPA · PostgreSQL"
+      "value": "Spring Boot, Spring Security, OAuth2, JWT, JPA, PostgreSQL"
     }
   ],
   "links": [
@@ -33,7 +33,7 @@
         {
           "src": "assets/images/dipsource/feed.webp",
           "alt": "찍먹 메인 피드 화면",
-          "caption": "메인 피드 — 지금 뜨는 데모와 개발자 피드",
+          "caption": "메인 피드. 지금 뜨는 데모와 개발자 글이 보입니다.",
           "width": 1600,
           "height": 1037,
           "orientation": "landscape"
@@ -41,7 +41,7 @@
         {
           "src": "assets/images/dipsource/login.webp",
           "alt": "찍먹 로그인 화면",
-          "caption": "로그인 — GitHub·카카오·구글 소셜 로그인",
+          "caption": "GitHub, 카카오, 구글 소셜 로그인",
           "width": 493,
           "height": 572,
           "orientation": "square"
@@ -54,11 +54,11 @@
       "items": [
         {
           "label": "소셜 로그인",
-          "text": "GitHub·구글·카카오 소셜 로그인과 온보딩"
+          "text": "GitHub, 구글, 카카오 소셜 로그인과 온보딩"
         },
         {
           "label": "내 정보",
-          "text": "내 정보 수정·탈퇴·차단"
+          "text": "내 정보 수정, 탈퇴, 차단"
         },
         {
           "label": "계정 연동",
@@ -69,7 +69,7 @@
         {
           "src": "assets/images/dipsource/my-info.webp",
           "alt": "찍먹 내 정보 화면",
-          "caption": "내 정보 — 프로필 수정과 GitHub·구글·카카오 계정 연동",
+          "caption": "내 정보 화면. 프로필을 고치고 GitHub, 구글, 카카오 계정을 연결합니다.",
           "width": 1600,
           "height": 1031,
           "orientation": "landscape"
@@ -101,7 +101,7 @@
         {
           "src": "assets/images/dipsource/admin-dashboard.webp",
           "alt": "찍먹 관리자 대시보드 화면",
-          "caption": "관리자 대시보드 — 회원·신고 현황 (화면의 수치는 테스트 데이터)",
+          "caption": "관리자 대시보드의 회원과 신고 현황 (화면의 수치는 테스트 데이터)",
           "width": 1600,
           "height": 1018,
           "orientation": "landscape"

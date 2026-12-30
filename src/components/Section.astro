@@ -3,6 +3,7 @@
 // 사례(case)는 라벨 + 카드 묶음으로: 문제 → 원인 → 해결 → 결과 → 배운 점
 import { Code } from 'astro:components';
 import DataTable from './DataTable.astro';
+import DiagramFigs from './DiagramFigs.astro';
 import { asset } from '../lib/content';
 
 interface Props {
@@ -55,6 +56,7 @@ const circled = ['①', '②', '③', '④', '⑤'];
         </ol>
       </div>
       {s.note && <p class="block__note">{s.note}</p>}
+      {s.images && <div class="block__figs"><DiagramFigs images={s.images} /></div>}
     </section>
   )
 }
@@ -113,6 +115,16 @@ const circled = ['①', '②', '③', '④', '⑤'];
         </ol>
       </div>
       {s.text && <p class="block__note">{s.text}</p>}
+    </section>
+  )
+}
+
+{
+  s.type === 'diagram' && (
+    <section class={`block block--${s.type}`} id={id} data-reveal>
+      <h2 class="block__title">{s.title}</h2>
+      {s.note && <p class="block__lead">{s.note}</p>}
+      <DiagramFigs images={s.images} />
     </section>
   )
 }

@@ -15,7 +15,7 @@
       },
       "status": "completed",
       "team": "4인 팀",
-      "role": "지도·검색 백엔드 · PO",
+      "role": "지도와 검색 백엔드, PO",
       "stack": [
         "Spring Boot",
         "JPA",
@@ -27,8 +27,8 @@
       ],
       "highlights": [
         "거리 계산을 Java에서 PostGIS 쿼리로 옮겨 응답 시간 13~20ms → 3ms대",
-        "지역명 우선 검색으로 「안산시」 검색에 서울 공연장이 섞이던 문제 해결",
-        "KOPIS 공연 약 1,800건과 공연장 좌표 연동, 지도 범위 조회·통합 검색 API 구현"
+        "지역명을 먼저 찾도록 바꿔 '안산시' 검색에 서울 공연장이 섞이던 문제 해결",
+        "KOPIS 공연 약 1,800건과 공연장 좌표를 연동하고, 지도 범위 조회와 통합 검색 API 구현"
       ],
       "thumbnail": {
         "src": "assets/images/showmoa/hyehwa-map.webp",
@@ -80,7 +80,7 @@
       },
       "status": "in-progress",
       "team": "5인 팀",
-      "role": "회원·인증 백엔드 · PO",
+      "role": "회원과 인증 백엔드",
       "stack": [
         "Java",
         "Spring Boot",
@@ -92,8 +92,8 @@
       ],
       "highlights": [
         "헥사고날 구조 기준을 문서화하고 샘플 API로 팀 공통 구조를 제시",
-        "JWT 자체 로그인(이메일 인증)과 카카오·구글 소셜 로그인, 계정 연동 구현",
-        "회원 탈퇴 후 30일 보관·복구, 이후 스케줄러로 완전 삭제하는 흐름 설계·구현"
+        "JWT 자체 로그인(이메일 인증), 카카오와 구글 소셜 로그인, 계정 연동 구현",
+        "탈퇴 후 30일 동안 보관하며 복구할 수 있고, 그 뒤 스케줄러가 완전히 삭제하는 흐름을 설계하고 구현"
       ],
       "thumbnail": {
         "src": "assets/images/pawmento/login.webp",
@@ -143,27 +143,24 @@
       "period": {
         "start": "2025.11",
         "end": null,
-        "label": "운영 중 · 개선 진행 중"
+        "label": "운영 중, 다시 만드는 중"
       },
       "status": "in-progress",
       "team": "개인 프로젝트",
-      "role": "1인 기획·개발·배포·운영",
+      "role": "기획부터 개발, 배포, 운영까지 혼자",
       "stack": [
         "Python",
         "Django",
         "SQLite",
         "Docker",
-        "FastAPI",
-        "React",
-        "TypeScript",
         "Java",
         "Spring Boot"
       ],
-      "stackNote": "운영 버전: Django · SQLite · Docker / 개선 버전: FastAPI · React · TypeScript / 현재: Java · Spring Boot로 다시 구현 중",
+      "stackNote": "운영 중인 버전은 Django, SQLite, Docker로 만들었고, 지금은 Java와 Spring Boot로 다시 구현하고 있습니다.",
       "highlights": [
         "PPT로 흩어진 배우 약 800명의 자료를 하나의 데이터 구조로 통합",
         "사내 NAS에 Docker로 배포해 20명 안팎이 사용 중, 그룹웨어 데이터 용량 약 70% 절감",
-        "구조를 직접 이해하고 개선하기 위해 Java·Spring Boot로 다시 구현 중"
+        "구조를 직접 이해하고 고치기 위해 Java와 Spring Boot로 다시 구현 중"
       ],
       "thumbnail": {
         "src": "assets/images/actors-db/actor-list-ai-search.webp",
@@ -197,7 +194,7 @@
       },
       "status": "completed",
       "team": "5인 팀",
-      "role": "회원·로그인·관리자 백엔드",
+      "role": "회원, 로그인, 관리자 백엔드",
       "stack": [
         "Spring Boot",
         "Spring Security",
@@ -207,8 +204,8 @@
         "PostgreSQL"
       ],
       "highlights": [
-        "회원: GitHub·구글·카카오 소셜 로그인과 온보딩, 내 정보 수정·탈퇴·차단, 계정 연동 구현",
-        "관리자: 회원 제재(기간 만료 시 자동 해제)·신고 처리·대시보드 API와 최고 관리자 권한 관리 구현"
+        "회원: GitHub, 구글, 카카오 소셜 로그인과 온보딩, 내 정보 수정과 탈퇴, 차단, 계정 연동 구현",
+        "관리자: 회원 제재(기간이 끝나면 자동 해제), 신고 처리, 대시보드 API, 최고 관리자 권한 관리 구현"
       ],
       "thumbnail": {
         "src": "assets/images/dipsource/feed.webp",
